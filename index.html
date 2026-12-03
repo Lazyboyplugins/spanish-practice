@@ -380,7 +380,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 #gametype{max-width:100%;font:inherit;padding:5px 10px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
 .row:has(> .seg){flex-wrap:nowrap;min-width:0}
 .row > .seg{min-width:0}
-.cheat:not(#qbpanel) > h2:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cheat:not(#qbpanel):not(#ncheat) > h2:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 @media (max-width:700px){
   body{padding-block:0 40px}
   body::before{margin-bottom:10px}
@@ -411,11 +411,11 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   .seg button{white-space:nowrap;flex:none;padding:5px 11px}
   .card{padding:16px 14px}
   /* tips fold away on phones: tap the heading to show them */
-  body:not(.tips) .cheat:not(#qbpanel) > :not(h2:first-child){display:none}
-  body:not(.tips) .cheat:not(#qbpanel):has(> h2:first-child){padding-block:10px;gap:0}
-  .cheat:not(#qbpanel) > h2:first-child{cursor:pointer;font-size:16px}
-  .cheat:not(#qbpanel) > h2:first-child::after{content:"Show tips ▾";flex:none;font:600 13px var(--body);color:var(--accent)}
-  body.tips .cheat:not(#qbpanel) > h2:first-child::after{content:"Hide ▴"}
+  body:not(.tips) .cheat:not(#qbpanel):not(#ncheat) > :not(h2:first-child){display:none}
+  body:not(.tips) .cheat:not(#qbpanel):not(#ncheat):has(> h2:first-child){padding-block:10px;gap:0}
+  .cheat:not(#qbpanel):not(#ncheat) > h2:first-child{cursor:pointer;font-size:16px}
+  .cheat:not(#qbpanel):not(#ncheat) > h2:first-child::after{content:"Show tips ▾";flex:none;font:600 13px var(--body);color:var(--accent)}
+  body.tips .cheat:not(#qbpanel):not(#ncheat) > h2:first-child::after{content:"Hide ▴"}
 }
 @media (max-width:380px){ .brand h1{font-size:22px} }
 /* pop-ups and the who's-practising screen stay clear of the phone's status bar and home bar */
@@ -4141,7 +4141,7 @@ function fitGloss(tip) {
   document.body.classList.toggle("tips", tipsOn);
   document.addEventListener("click", e => {
     const h = e.target.closest && e.target.closest(".cheat > h2:first-child");
-    if (!h || h.parentElement.id === "qbpanel" || !matchMedia("(max-width:700px)").matches) return;
+    if (!h || h.parentElement.id === "qbpanel" || h.parentElement.id === "ncheat" || !matchMedia("(max-width:700px)").matches) return;
     const on = document.body.classList.toggle("tips"); try { localStorage.setItem("repaso-tips", on ? "1" : "0"); } catch {}
   });
 })();
@@ -4353,7 +4353,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-11-28-llevar1";
+const BUILD = "2026-12-03-nouns1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
