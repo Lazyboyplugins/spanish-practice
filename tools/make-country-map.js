@@ -3,8 +3,10 @@ const topo = require("topojson-client"), d3 = require("d3-geo"), fs = require("f
 const w = require("world-atlas/countries-50m.json");
 const feats = topo.feature(w, w.objects.countries).features.filter(f => f.id !== "010");
 const want = "724 484 840 124 826 250 380 276 620 032 170 604 152 862 192 076 156 392 036 372 218 068 858 600 320 340 222 558 188 591 214 630 300 756 528 056 643 356 504 818 792 752 578 410 710 554 616 208 246 040 352 804 348 203 642 191 376 682 364 368 586 764 704 608 360 566 404 012 388 332 084 226 408".split(" ");
-const W = 2000, proj = d3.geoNaturalEarth1().fitWidth(W, { type: "Sphere" });
-const H = Math.ceil(d3.geoPath(proj).bounds({ type: "Sphere" })[1][1]);
+// Mercator: north is straight up everywhere and shapes look like a map app, seen from above (no curved, tilted edges)
+const W = 2000, proj = d3.geoMercator().scale(W / (2 * Math.PI)).translate([W / 2, 0]);
+const top = proj([0, 84])[1]; proj.translate([W / 2, -top]);
+const H = Math.ceil(proj([0, -60])[1]); proj.clipExtent([[0, 0], [W, H]]);
 const ringsOf = geom => { const rings = []; let ring; d3.geoPath(proj, { moveTo(x, y) { ring = [[x, y]]; rings.push(ring); }, lineTo(x, y) { ring.push([x, y]); }, closePath() {}, arc() {}, beginPath() {} })(geom); return rings; };
 function dp(pts, eps) {
   if (pts.length < 4) return pts;
@@ -39,7 +41,7 @@ for (const id of want) {
   const near = q => { const dx = Math.max(0, q.b[0] - big.b[2], big.b[0] - q.b[2]), dy = Math.max(0, q.b[1] - big.b[3], big.b[1] - q.b[3]); return dx < s * 0.12 && dy < s * 0.12; };
   const main = rings.filter(q => q === big || (q.a > big.a * 0.003 && near(q) && !(id === "840" && q.b[3] < big.b[1] + 10)));
   const bb = bbox(main.map(q => q.r)), size = Math.max(bb[2] - bb[0], bb[3] - bb[1]);
-  const epsShape = Math.max(0.02, size / 260), epsMap = Math.max(0.15, Math.min(0.9, size / 90));
+  const epsShape = Math.max(0.02, size / 260), epsMap = Math.max(0.12, Math.min(0.6, size / 120));
   out.c[id] = { d: enc(rings.map(q => q.r), epsMap, size > 150 ? 0 : 1, epsMap * epsMap), s: enc(main.map(q => q.r), epsShape, size < 30 ? 2 : 1, 0), b: bb.map(r1), c: cen(big.r).map(r1) };
 }
 let rest = ""; for (const f of feats) if (!used.has(f)) rest += enc(ringsOf(f.geometry), 0.9, 0, 3);
@@ -51,6 +53,6 @@ for (const [k, [x0, y0, x1, y1]] of Object.entries(R)) {
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   out.R[k] = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)].map(v => Math.round(v));
 }
-const js = "/* Country shapes for the Countries tab. Map data: Natural Earth (public domain), via the world-atlas package (ISC licence). Natural Earth projection, simplified. Made by tools/ (see README). */\nwindow.CO_MAP=" + JSON.stringify(out) + ";\nif(window.onCoMap)window.onCoMap();\n";
+const js = "/* Country shapes for the Countries tab. Map data: Natural Earth (public domain), via the world-atlas package (ISC licence). Mercator projection, simplified. Made by tools/ (see README). */\nwindow.CO_MAP=" + JSON.stringify(out) + ";\nif(window.onCoMap)window.onCoMap();\n";
 fs.writeFileSync(process.argv[2] || "countries-map.js", js);
 console.log("bytes", js.length, "rest", rest.length, "shapes", Object.values(out.c).reduce((a, c) => a + c.s.length, 0), "maps", Object.values(out.c).reduce((a, c) => a + c.d.length, 0));
