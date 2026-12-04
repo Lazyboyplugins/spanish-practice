@@ -1,5 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Repaso"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Repaso Spanish Practice</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Spanish Practice"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Spanish Practice</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,7 +180,7 @@ aside{display:flex;flex-direction:column;gap:14px;min-width:0}
 #whogate .box{max-width:420px;width:100%;text-align:center}#whogate h1{font-size:30px;margin:0 0 6px}#whogate p{color:var(--muted);margin:0 0 20px}
 #whogate .people{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}#whogate .person{font:inherit;font-size:20px;font-weight:600;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 #whogate .person.last{border-color:var(--accent);background:var(--accent-soft)}#whogate .person small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.qball{width:100%;gap:8px;margin-bottom:4px}.qball .btn{padding:8px 14px;font-size:15px}.whosel{font:inherit;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}#whogate .add{display:flex;gap:8px}#whogate input{flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.qball{width:100%;gap:8px;margin-bottom:4px}.qbonly{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;margin-bottom:6px;border-radius:12px;background:var(--accent-soft);font-size:14px}.qbonly .btn{padding:8px 14px;font-size:15px}.qball .btn{padding:8px 14px;font-size:15px}.whosel{font:inherit;font-weight:600;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}#whogate .add{display:flex;gap:8px}#whogate input{flex:1;min-width:0;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 #popq{position:fixed;inset:0;z-index:45;background:rgba(10,14,22,.55);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}
 #popq .pbox{background:var(--surface);color:var(--ink);border-radius:20px;max-width:460px;width:100%;padding:20px 18px 18px;box-shadow:0 12px 40px rgba(0,0,0,.3);max-height:calc(100vh - 32px);overflow:auto}
 #popq .ptop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}#popq .pdots{display:flex;gap:4px}#popq .pdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
@@ -271,8 +271,8 @@ body::before{content:"";display:block;height:14px;margin:0 calc(-1 * max(16px,en
 .tab[aria-selected="true"]{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--t) 40%,transparent)}
 #tab-qw{--t:var(--c2);--ts:var(--c2s)} #tab-verbs{--t:var(--c5);--ts:var(--c5s)} #tab-se{--t:var(--c6);--ts:var(--c6s)}
 #tab-built{--t:var(--c1);--ts:var(--c1s)} #tab-nouns{--t:var(--c4);--ts:var(--c4s)} #tab-time{--t:var(--c7);--ts:var(--c7s)}
-#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
-#tab-time[aria-selected="true"],#tab-nouns[aria-selected="true"],#tab-gr[aria-selected="true"]{color:#fff}
+#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-rf{--t:var(--c2);--ts:var(--c2s)} #tab-body{--t:var(--c7);--ts:var(--c7s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
+#tab-time[aria-selected="true"],#tab-nouns[aria-selected="true"],#tab-gr[aria-selected="true"],#tab-body[aria-selected="true"]{color:#fff}
 
 /* Countries: world map, shapes, pop-quiz timer */
 .pic.comap{width:100%}.pic.comap svg.worldmap{width:100%;max-width:620px;height:auto;overflow:hidden;border-radius:14px;touch-action:none;-webkit-tap-highlight-color:transparent;display:block;margin:4px auto 6px;max-height:min(68vh,620px);-webkit-user-select:none;user-select:none}
@@ -430,10 +430,10 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 <div class="wrap">
   <header class="top">
     <div class="topbar">
-      <div class="brand"><h1>Repaso <span class="me">de</span> español</h1></div>
+      <div class="brand"><h1>Spanish <span class="me">Practice</span></h1></div>
       <div class="topacts"><span id="who" class="row" style="gap:6px"></span><button class="btn" type="button" id="pop10">🎲 <span class="lng">10 random nouns</span><span class="sht">10 nouns</span></button></div><button class="gear" type="button" id="gear" aria-expanded="false" aria-controls="setpanel" title="Settings">⚙️ <span class="lng">Settings</span></button>
     </div>
-    <p class="intro">Spanish practice that explains every mistake and brings back what you find hard. Mix any topics with ⭐ Build a quiz, or pick one: question words, verbs (gustar is in there too), ser vs estar, nouns, the time, sports and hobbies, greetings or countries (with a world map). Right-click any verb (or press and hold on a phone) to see all its forms.</p>
+    <p class="intro">Spanish practice that explains every mistake and brings back what you find hard. Mix any topics with ⭐ Build a quiz, or pick one: question words, verbs (gustar is in there too, or pick Conjugations only), reflexive verbs, ser vs estar, nouns, the time, sports and hobbies, greetings or countries (with a world map). Right-click any verb (or press and hold on a phone) to see all its forms.</p>
     <div class="setpanel" id="setpanel" hidden>
       <div class="sprow"><span class="lbl">Sound</span><button class="chip" type="button" id="mute" aria-pressed="true" title="Mute or unmute all sound">🔊 Sound</button>
         <input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume" style="width:120px"></div>
@@ -453,9 +453,11 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button class="tab" role="tab" id="tab-ab" aria-selected="false">Alphabet</button>
     <button class="tab" role="tab" id="tab-qw" aria-selected="false">Question words</button>
     <button class="tab" role="tab" id="tab-verbs" aria-selected="false">Verbs</button>
+    <button class="tab" role="tab" id="tab-rf" aria-selected="false">Reflexive verbs</button>
     <button class="tab" role="tab" id="tab-se" aria-selected="false">ser vs estar</button>
     <button class="tab" role="tab" id="tab-built" aria-selected="false" hidden>gustar</button>
     <button class="tab" role="tab" id="tab-nouns" aria-selected="false">Nouns</button>
+    <button class="tab" role="tab" id="tab-body" aria-selected="false">Body & face</button>
     <button class="tab" role="tab" id="tab-time" aria-selected="false">Time</button>
     <button class="tab" role="tab" id="tab-sh" aria-selected="false">Sports & hobbies</button>
     <button class="tab" role="tab" id="tab-gg" aria-selected="false">gustar questions</button>
@@ -536,6 +538,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       </section>
 
       <section id="panel-verbs" class="controls" hidden>
+        <div class="row"><span class="lbl">Practise</span><div class="seg" id="v2mode"></div></div>
         <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
         <div class="row"><span class="lbl">Verbs</span><div class="row" id="v2chips"></div></div>
         <div class="row"><span class="lbl">People</span><div class="row" id="v2people"></div></div>
@@ -577,6 +580,12 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
         <div class="row"><span class="lbl">Practise</span><div class="seg" id="ggsets"></div></div>
         <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
         <div class="cheat" id="ggcheat"></div>
+      </section>
+
+      <section id="panel-rf" class="controls" hidden>
+        <div class="row"><span class="lbl">Practise</span><div class="seg" id="rfsets"></div></div>
+        <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
+        <div class="cheat" id="rfcheat"></div>
       </section>
 
       <section id="panel-gr" class="controls" hidden>
@@ -1330,9 +1339,12 @@ const XT_CO = { "co-eu": "Countries in Europe", "co-na": "USA, Canada and Mexico
 const XT_AB = { "ab-vowel": "The vowels: a, e, i, o, u", "ab-name": "Letter names (de, efe, ele, eme, pe, te)", "ab-bv": "b and v sound the same (be, ve, doble ve)",
   "ab-csz": "c, s, z and x (ce, ese, zeta, equis)", "ab-gjh": "g, j and silent h (ge, jota, hache)", "ab-yi": "y and ll (ye)", "ab-kq": "c, k and qu: the k sound (ka, cu)",
   "ab-nr": "ñ and r / rr (eñe, erre)", "ab-spell": "Spelling words aloud (deletrear)", "ab-phrase": "¿Cómo se escribe? (How do you spell it?)" };
+const XT_RF = { "rf-words": "Daily routine words (me levanto, me ducho…)", "rf-pron": "me / te / se / nos to match the person", "rf-missing": "Don't leave out me / te / se",
+  "rf-form": "The verb ending after me / te / se (me levanto, te levantas)", "rf-ask": "Asking with te: ¿A qué hora te levantas?", "rf-switch": "Answering: te → me (¿Te duchas? → Me ducho)",
+  "rf-gustar": "me gusta levantarme (-se changes to -me / -te after gusta)" };
 const XTOPIC = {};
-for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
-Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB);
+for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB], ["rf", XT_RF]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
+Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB, XT_RF);
 
 function tapOpts(correct, cands, focus, n = 3) {
   const seen = new Set([correct]), out = [];
@@ -1463,6 +1475,13 @@ const V2 = {
   levantarse: { m: "to get up", refl: true, f: ["levanto", "levantas", "levanta", "levantamos", "levantan"], c: [["a las siete", "get up at seven"], ["temprano", "get up early"], ["tarde los sábados", "get up late on Saturdays"]] },
   despertarse: { m: "to wake up", ch: "e→ie", refl: true, f: ["despierto", "despiertas", "despierta", "despertamos", "despiertan"], c: [["a las seis", "wake up at six"], ["temprano", "wake up early"], ["tarde los domingos", "wake up late on Sundays"]] },
   relajarse: { m: "to relax", refl: true, f: ["relajo", "relajas", "relaja", "relajamos", "relajan"], c: [["en la playa", "relax at the beach"], ["los domingos", "relax on Sundays"], ["con música", "relax with music"]] },
+  ducharse: { m: "to have a shower", refl: true, f: ["ducho", "duchas", "ducha", "duchamos", "duchan"], c: [["por la mañana", "have a shower in the morning"], ["por la noche", "have a shower at night"], ["después de correr", "have a shower after running"]] },
+  lavarse: { m: "to wash (yourself)", refl: true, note: "lavarse = to wash yourself: me lavo las manos (I wash my hands). Without me / te / se, lavar = to wash something else: lavo el carro.", f: ["lavo", "lavas", "lava", "lavamos", "lavan"], c: [["las manos", "wash (their own) hands"], ["la cara por la mañana", "wash (their own) face in the morning"], ["con agua fría", "wash with cold water"]] },
+  cepillarse: { m: "to brush (your teeth or hair)", refl: true, note: "Spanish says the teeth, not my teeth: me cepillo los dientes = I brush my teeth.", f: ["cepillo", "cepillas", "cepilla", "cepillamos", "cepillan"], c: [["los dientes", "brush (their own) teeth"], ["los dientes por la noche", "brush (their own) teeth at night"], ["el pelo", "brush (their own) hair"]] },
+  peinarse: { m: "to comb / do your hair", refl: true, f: ["peino", "peinas", "peina", "peinamos", "peinan"], c: [["por la mañana", "do (their own) hair in the morning"], ["rápido", "do (their own) hair quickly"]] },
+  vestirse: { m: "to get dressed", ch: "e→i", refl: true, f: ["visto", "vistes", "viste", "vestimos", "visten"], c: [["rápido", "get dressed quickly"], ["después de la ducha", "get dressed after the shower"], ["a las siete", "get dressed at seven"]] },
+  acostarse: { m: "to go to bed", ch: "o→ue", refl: true, f: ["acuesto", "acuestas", "acuesta", "acostamos", "acuestan"], c: [["a las once", "go to bed at eleven"], ["tarde", "go to bed late"], ["temprano los lunes", "go to bed early on Mondays"]] },
+  llamarse: { m: "to be called (your name)", refl: true, be: true, sing: true, note: "me llamo = my name is (I call myself). ¿Cómo te llamas? = What's your name?", f: ["llamo", "llamas", "llama", "llamamos", "llaman"], c: [["Alex", "be called Alex"], ["Dani", "be called Dani"], ["Cris", "be called Cris"]] },
   pensar: { m: "to think", ch: "e→ie", f: ["pienso", "piensas", "piensa", "pensamos", "piensan"], c: [["en la familia", "think about family"], ["mucho", "think a lot"], ["en el fin de semana", "think about the weekend"]] },
   creer: { m: "to believe / to think", f: ["creo", "crees", "cree", "creemos", "creen"], c: [["en los fantasmas", "believe in ghosts"], ["que sí", "think so", 1], ["en la suerte", "believe in luck"]] },
   preferir: { m: "to prefer", ch: "e→ie", f: ["prefiero", "prefieres", "prefiere", "preferimos", "prefieren"], c: [["el té", "prefer tea"], ["la playa", "prefer the beach"], ["caminar", "prefer walking"]] },
@@ -1520,19 +1539,35 @@ const OTHER_P = { 0: [2, 1], 1: [2, 0], 2: [4, 0], 3: [4, 0], 4: [2, 3] };
 const vChunk = (V, j) => (V.refl ? RP[j] + " " : "") + V.f[j];
 const vTable = (inf, V) => `${inf}${V.ch ? " (" + V.ch + ")" : ""}: yo ${vChunk(V, 0)}, tú ${vChunk(V, 1)}, él/ella/usted ${vChunk(V, 2)}, nosotros ${vChunk(V, 3)}, ellos/ustedes ${vChunk(V, 4)}.`;
 const VERB_ALL = [...Object.keys(V2 || {}), "gustar"];
-function makeVerb(focus) {
+// gustar in "conjugations only": a mí → me gusta / me gustan
+const GUSTAR_P = [["a mí", "me", "I"], ["a ti", "te", "you"], ["a él / a ella / a usted", "le", "he / she / you (usted)"], ["a nosotros", "nos", "we"], ["a ellos / a ellas / a ustedes", "les", "they / you all"]];
+function gustarConj(focus) {
+  const k = pickFresh([0, 1, 2, 3, 4], "gcj", 3), [a, p, en] = GUSTAR_P[k], many = Math.random() < 0.5, v = many ? "gustan" : "gusta", ov = many ? "gusta" : "gustan";
+  const it = { kind: "tap", type: "choice", topic: "verbs", stat: "gustar", focus: null, conj: true, noBuild: true, tested: ["pronoun-person", "agreement"],
+    lead: "Conjugate it", es: `(${a}) ___`, en: `gustar · ${en} like ${many ? "more than one thing (los perros)" : "one thing or an action (el café, nadar)"}`, full: `${p} ${v}`, mq: `${en} like${many ? " (more than one)" : ""}`,
+    explain: `${PAIRS}. gusta for one thing or an action, gustan for more than one.` };
+  const wp = GUSTAR_P[(k + pick([1, 2, 3, 4])) % 5][1];
+  it.options = tapOpts(`${p} ${v}`, [{ text: `${p} ${ov}`, tag: "agreement", msg: many ? "More than one thing, so gustan." : "One thing or an action, so gusta." },
+    { text: `${wp} ${v}`, tag: "pronoun-person", msg: `${a} goes with ${p}. ${PAIRS}.` },
+    { text: k === 0 ? "yo gusto" : k === 1 ? "tú gustas" : `${p} gusto`, tag: "pronoun-person", msg: `Gustar works backwards: ${p} ${v}. The person is shown by ${p}, not by the ending.` }], focus);
+  return it;
+}
+const LLAMARSE_P = [{ es: "Yo", en: "I", i: 0 }, { es: "Tú", en: "You", i: 1 }, { es: "Mi hermana", en: "My sister", i: 2, s3: 1 }, { es: "Mi perro", en: "My dog", i: 2, s3: 1 }, { es: "Usted", en: "You (usted)", i: 2 }];
+function makeVerb(focus, mode) {
+  const vm = mode || state.settings.vmode || "sent", conj = vm === "conj" || (vm === "mix" && Math.random() < 0.5);
   const sel = verbSel(), gFocus = !!(focus && BUILT_TAGS.includes(focus) && !XTOPIC[focus]);
   const first = gFocus ? "gustar" : pick(sel.length ? sel : [...VERB_ALL, "gustar"]);
+  if (first === "gustar" && conj) return gustarConj(gFocus ? focus : null);
   if (first === "gustar") { const it = makeStarter({ focus: gFocus ? focus : null }); it.stat = "gustar"; it.topic = "verbs"; return it; }
   let names = (sel.length ? sel : Object.keys(V2)).filter(x => V2[x]);
   if (!names.length) names = Object.keys(V2);
   if (names.length > 1 && focus) { const f = names.filter(v => (/^stem/.test(focus) && V2[v].ch) || (/^refl/.test(focus) && V2[v].refl) || (focus === "irreg-yo" && V2[v].yo)); if (f.length) names = f; }
   const inf = pick(names), V = V2[inf];
-  let P = vPerson();
+  let P = V.sing ? pick(LLAMARSE_P) : vPerson();
   if (focus === "irreg-yo" && V.yo && vPeopleSel().includes("yo")) P = vPerson(0);
   else if (focus === "stem-nosotros" && V.ch && vPeopleSel().some(k => k === "nos" || k === "nosas")) P = vPerson(3);
   else if (focus === "stem-change" && V.ch && P.i === 3 && vPeopleSel().length !== 1) { let t = 0; while (P.i === 3 && t++ < 10) P = vPerson(); }
-  const c = pickFresh(V.c, "vc" + inf, 2), neg = !c[2] && Math.random() < 0.2, i = P.i, correct = vChunk(V, i);
+  const c = pickFresh(V.c, "vc" + inf, 2), neg = !conj && !c[2] && Math.random() < 0.2, i = P.i, correct = vChunk(V, i);
   const base = inf.replace(/se$/, ""), end = base.slice(-2), stem = base.slice(0, -2);
   const regEnd = { ar: ["o", "as", "a", "amos", "an"], er: ["o", "es", "e", "emos", "en"], ir: ["o", "es", "e", "imos", "en"] }[end];
   const cands = [];
@@ -1554,7 +1589,11 @@ function makeVerb(focus) {
   if (V.ch) it.tested.push(i === 3 ? "stem-nosotros" : "stem-change");
   if (V.refl) it.tested.push("refl-missing");
   if ((V.yo || V.irr) && i === 0) it.tested.push("irreg-yo");
-  if (Math.random() < 0.7) { it.lead = "Pick the right form"; it.es = `${P.es} ${negS}___ ${c[0]}.`; it.en = en; it.options = tapOpts(correct, cands, focus); }
+  if (conj) {
+    // conjugations only: just the person and the verb, no sentence around it
+    Object.assign(it, { conj: true, noBuild: true, lead: "Conjugate it", es: `${P.es} ___`, en: `${inf} = ${V.m}${P.en !== P.es ? " · " + P.en : ""}`, full: `${P.es} ${correct}`, mq: `${P.en} · ${inf}` });
+    it.options = tapOpts(correct, cands, focus);
+  } else if (Math.random() < 0.7) { it.lead = "Pick the right form"; it.es = `${P.es} ${negS}___ ${c[0]}.`; it.en = en; it.options = tapOpts(correct, cands, focus); }
   else { it.lead = "Say it in Spanish"; it.es = en; it.esLang = "en"; it.en = ""; it.options = tapOpts(sent(correct), cands.map(x => ({ ...x, text: sent(x.text) })), focus); }
   return it;
 }
@@ -2456,6 +2495,162 @@ function makeGG(focus) {
   if (focus && GG_SET_OF[focus] && (sel === "mix" || GG_SET_OF[focus] === set)) set = GG_SET_OF[focus]; else focus = null;
   return set === "yn" ? gqYesNo(focus, lv) : set === "que" ? gqQue(focus, lv) : set === "who" ? gqWho(focus, lv) : set === "ask" ? ggAsk(focus, lv) : set === "answer" ? ggAnswer(focus, lv) : ggQword(focus, lv);
 }
+/* ----- reflexive verbs (me levanto, te duchas…) ----- */
+// [spanish (yo form), english, picture, verb, level]
+const RF_WORDS = [
+  ["me despierto", "I wake up", "⏰", "despertarse", 0], ["me levanto", "I get up", "🌅", "levantarse", 0], ["me ducho", "I have a shower", "🚿", "ducharse", 0],
+  ["me lavo las manos", "I wash my hands", "🧼", "lavarse", 0], ["me cepillo los dientes", "I brush my teeth", "🪥", "cepillarse", 0], ["me visto", "I get dressed", "👕", "vestirse", 0],
+  ["me acuesto", "I go to bed", "🛏️", "acostarse", 0], ["me llamo…", "my name is…", "📛", "llamarse", 0], ["me peino", "I do my hair", "💇", "peinarse", 1], ["me relajo", "I relax", "😌", "relajarse", 1]];
+const RF_VERBS = ["levantarse", "despertarse", "ducharse", "lavarse", "cepillarse", "vestirse", "acostarse", "llamarse", "peinarse", "relajarse"];
+const RF_TABS = [["words", "Daily routine words"], ["pron", "me, te or se?"], ["form", "Pick the form"], ["ask", "Ask and answer"], ["gustar", "¿Te gusta levantarte…?"], ["mix", "Mix"]];
+const RF_SET_OF = { "rf-words": "words", "rf-pron": "pron", "rf-missing": "form", "rf-form": "form", "rf-ask": "ask", "rf-switch": "ask", "rf-gustar": "gustar" };
+const RF_RULE = "Reflexive verbs end in -se. The -se moves in front of the verb and changes with the person: me, te, se, nos, se.";
+const RF_SW = "Switch when you answer: te → me (¿Te duchas? → Me ducho), ustedes se → nosotros nos.";
+const rfChunk = (inf, j) => RP[j] + " " + V2[inf].f[j];
+const rfInf = (inf, p) => inf.replace(/se$/, p);
+function rfPerson(lv, inf) {
+  if (inf === "llamarse") return pick(LLAMARSE_P);
+  const [N, M] = otherNames(2), L = [[{ es: "Yo", en: "I", i: 0 }], [{ es: "Tú", en: "You", i: 1 }], [{ es: "Ella", en: "She", i: 2, s3: 1 }, { es: "Él", en: "He", i: 2, s3: 1 }, { es: N, en: N, i: 2, s3: 1 }, { es: "Mi papá", en: "My dad", i: 2, s3: 1 }],
+    [{ es: "Nosotros", en: "We", i: 3 }, { es: `${N} y yo`, en: `${N} and I`, i: 3 }], [{ es: "Ellos", en: "They", i: 4 }, { es: `${N} y ${M}`, en: `${N} and ${M}`, i: 4 }, { es: "Ustedes", en: "You all", i: 4 }]];
+  return pick(L[pickFresh(lv ? [0, 1, 2, 3, 4] : [0, 1, 2], "rfp" + lv, lv ? 3 : 2)]);
+}
+const rfVerbs = lv => RF_VERBS.filter(v => lv || RF_WORDS.find(w => w[3] === v)[4] === 0);
+for (const [k, v] of Object.entries({ temprano: "early", tarde: "late / afternoon", manos: "hands", dientes: "teeth", cara: "face", pelo: "hair", "fría": "cold", agua: "water",
+  hora: "hour / time (¿a qué hora? = what time?)", "qué": "what", "cómo": "how", "cuándo": "when", "mañana": "morning / tomorrow", noche: "night", "después": "after", "música": "music", "rápido": "quickly / fast",
+  once: "eleven", diez: "ten", seis: "six", siete: "seven", ocho: "eight", nueve: "nine", playa: "beach" })) GLOSS[k] = GLOSS[k] || v;
+for (const v of RF_VERBS) { const m = V2[v].m; [["me", "myself"], ["te", "yourself"], ["se", "him / herself"], ["nos", "ourselves"]].forEach(([p, e]) => { GLOSS[rfInf(v, p)] = GLOSS[rfInf(v, p)] || `${m} (${p} = ${e})`; }); }
+function rfWords(focus, lv) {
+  const all = RF_WORDS.filter(w => w[4] <= lv), w = pickFresh(all, "rfw"), others = shuffle(all.filter(x => x !== w)).slice(0, 3);
+  const it = { kind: "tap", type: "choice", topic: "rf", stat: "reflexive: routine words", focus: focus || null, tested: ["rf-words"], full: w[0], mq: w[1], noBuild: true,
+    explain: `${w[0]} = ${w[1]} (${w[3]}). ${RF_RULE}` };
+  const kind = pick(["en2es", "en2es", "es2en", "pic"]);
+  if (kind === "es2en") { it.lead = "What does this mean?"; it.es = w[0]; it.en = ""; it.noGloss = true; it.sayFirst = true;
+    it.options = tapOpts(w[1], others.map(o => ({ text: o[1], tag: "rf-words", msg: `"${o[1]}" is ${o[0]}. ${w[0]} means ${w[1]}.` })), focus); }
+  else if (kind === "pic") { it.lead = "Which one fits the picture?"; it.es = ""; it.en = "";
+    it.pic = () => el("div", { class: "pic", style: "font-size:84px;text-align:center;line-height:1.2" }, w[2]);
+    it.options = tapOpts(w[0], others.map(o => ({ text: o[0], tag: "rf-words", msg: `${o[0]} means ${o[1]} ${o[2]}. The picture is ${w[0]} (${w[1]}).` })), focus); }
+  else { it.lead = "How do you say this in Spanish?"; it.es = `${w[2]} ${w[1]}`; it.esLang = "en"; it.en = "";
+    const c = others.map(o => ({ text: o[0], tag: "rf-words", msg: `${o[0]} means ${o[1]}. "${w[1]}" is ${w[0]}.` }));
+    if (w[3] !== "llamarse") c.push({ text: w[0].replace(/^me /, ""), tag: "rf-missing", msg: `Don't forget me: ${w[0]}. ${RF_RULE}` });
+    it.options = tapOpts(w[0], c, focus); }
+  return it;
+}
+// me, te or se? and pick the form: a sentence with one gap
+function rfSentence(focus, lv, set) {
+  const inf = pickFresh(rfVerbs(lv), "rfv", 3), V = V2[inf], P = rfPerson(lv, inf), i = P.i, c = pickFresh(V.c, "rfc" + inf, 2), right = rfChunk(inf, i);
+  const en = `${P.en} ${enPred(V, c, P, false)}.`, full = `${P.es} ${right} ${c[0]}.`;
+  const it = { kind: "tap", type: "choice", topic: "rf", stat: "reflexive: " + inf, focus: focus || null, full, mq: en, en, explain: `${vTable(inf, V)} ${RF_RULE}` };
+  if (set === "pron") {
+    it.lead = "me, te, se or nos?"; it.es = `${P.es} ___ ${V.f[i]} ${c[0]}.`; it.tested = ["rf-pron"];
+    const c2 = ["me", "te", "se", "nos", "le"].filter(p => p !== RP[i]).map(p => ({ text: p, tag: "rf-pron",
+      msg: p === "le" ? "le is for gustar (le gusta). Reflexive verbs use se for él, ella, usted, ellos and ustedes." : `${p} goes with ${PERS[RP.indexOf(p)]}. ${P.es} needs ${RP[i]}: ${right}.` }));
+    it.options = tapOpts(RP[i], c2, focus);
+    return it;
+  }
+  it.tested = ["rf-form"]; if (V.ch) it.tested.push("rf-form");
+  const cands = OTHER_P[i].map(j => ({ text: rfChunk(inf, j), tag: j === 0 || i === 0 ? "rf-pron" : "rf-form", msg: `${rfChunk(inf, j)} is the ${PERS[j]} form. ${P.es} needs ${right}.` }));
+  cands.push({ text: V.f[i], tag: "rf-missing", msg: `Don't leave out ${RP[i]}: ${right}. ${RF_RULE}` });
+  cands.push({ text: RP[i] + " " + inf.replace(/se$/, ""), tag: "rf-form", msg: `Change the ending to match the person: ${right}.` });
+  if (V.ch && i !== 3) { const base = inf.replace(/se$/, ""), reg = { ar: ["o", "as", "a", "amos", "an"], er: ["o", "es", "e", "emos", "en"], ir: ["o", "es", "e", "imos", "en"] }[base.slice(-2)];
+    cands.push({ text: RP[i] + " " + base.slice(0, -2) + reg[i], tag: "rf-form", msg: `${inf} changes its stem (${V.ch}): ${right}. Only nosotros keeps the stem (nos ${V.f[3]}).` }); }
+  it.lead = "Pick the right form"; it.es = `${P.es} ___ ${c[0]}.`; it.tested.push("rf-missing");
+  it.options = tapOpts(right, cands, focus);
+  return it;
+}
+// questions and answers: [question, english, verb, person in question, person in answer, who in the answer, rest, rest in english, hours, level]
+const RF_QA = [
+  ["¿Cómo te llamas?", "What's your name?", "llamarse", 1, 0, "", " {N}", " {N}", null, 0],
+  ["¿A qué hora te levantas?", "What time do you get up?", "levantarse", 1, 0, "", " a las {H}", " at {h}", ["seis", "siete", "ocho"], 0],
+  ["¿A qué hora te despiertas?", "What time do you wake up?", "despertarse", 1, 0, "", " a las {H}", " at {h}", ["seis", "siete", "ocho"], 0],
+  ["¿A qué hora te acuestas?", "What time do you go to bed?", "acostarse", 1, 0, "", " a las {H}", " at {h}", ["diez", "once"], 0],
+  ["¿Te duchas por la mañana o por la noche?", "Do you have a shower in the morning or at night?", "ducharse", 1, 0, "", " por la {T}", " {t}", null, 0],
+  ["¿Cuándo te cepillas los dientes?", "When do you brush your teeth?", "cepillarse", 1, 0, "", " los dientes por la {T}", " my teeth {t}", null, 0],
+  ["¿Cómo se llama tu hermana?", "What's your sister called?", "llamarse", 2, 2, "Mi hermana ", " {F}", " {F}", null, 1],
+  ["¿A qué hora se levanta tu papá?", "What time does your dad get up?", "levantarse", 2, 2, "Mi papá ", " a las {H}", " at {h}", ["cinco", "seis", "siete"], 1],
+  ["¿A qué hora se acuestan ustedes?", "What time do you all go to bed?", "acostarse", 4, 3, "", " a las {H}", " at {h}", ["diez", "once"], 1],
+  ["¿Se visten rápido tus hermanos?", "Do your brothers get dressed quickly?", "vestirse", 4, 4, "Sí, mis hermanos ", " rápido", " quickly", null, 1]];
+const RF_H = { cinco: 5, seis: 6, siete: 7, ocho: 8, diez: 10, once: 11 };
+const RF_EN = ["I", "you", "he / she", "we", "they"];
+function rfAsk(focus, lv) {
+  const Q = pickFresh(RF_QA.filter(q => q[9] <= lv), "rfq", 4), [q, qen, inf, qi, ai, who, rest0, ren0, hs] = Q, V = V2[inf];
+  const H = hs ? pick(hs) : "", T = pick(["mañana", "noche"]), me = profile && !/&/.test(profile) ? profile : "Ana", F = pick(["Lucía", "Sofía", "Camila", "Elena"]);
+  const fill = x => x.replace("{H}", H).replace("{h}", RF_H[H] + " o'clock").replace("{T}", T).replace("{t}", T === "mañana" ? "in the morning" : "at night").replace("{N}", me).replace("{F}", F);
+  const rest = fill(rest0), ans = s => cap(who + s + rest) + ".", right = ans(rfChunk(inf, ai)), aen = fill(`${who ? "" : RF_EN[ai] + " "}${V2[inf].m.replace(/^to /, "")}${ren0}`);
+  const it = { kind: "tap", type: "choice", topic: "rf", stat: "reflexive: ask and answer", focus: focus || null, mq: qen };
+  const kind = focus === "rf-ask" ? "say" : focus === "rf-switch" ? pick(["ans", "ablank"]) : pick(["ans", "ans", "ablank", "say", "say"]);
+  if (kind === "say") {
+    const qc = rfChunk(inf, qi), alt = j => q.replace(qc, rfChunk(inf, j));
+    it.lead = "Say it in Spanish"; it.es = qen; it.esLang = "en"; it.en = ""; it.full = q; it.tested = ["rf-ask"];
+    it.explain = `Ask with ${RP[qi]} + the ${PERS[qi]} form: ${q} ${RF_RULE}`;
+    it.options = tapOpts(q, [{ text: q.replace(qc, V.f[qi]), tag: "rf-missing", msg: `Don't leave out ${RP[qi]}: ${q}` },
+      { text: alt(0), tag: "rf-ask", msg: `${rfChunk(inf, 0)} is about yourself (I). To ask ${qi === 1 ? "you" : PERS[qi]}, use ${qc}: ${q}` },
+      { text: q.replace(qc, RP[qi] + " " + V.f[qi === 2 ? 4 : 2]), tag: "rf-form", msg: `The verb ending must match the person too: ${qc}.` }], focus);
+    return it;
+  }
+  it.tested = ai === 0 || ai === 3 ? ["rf-switch"] : ["rf-pron"];
+  it.explain = `${q} → ${right} ${ai === 0 || ai === 3 ? RF_SW : `${who.trim() || "They"} → ${RP[ai]} ${V.f[ai]}.`}`;
+  if (kind === "ablank") {
+    it.lead = q; it.es = cap(who + "___ " + V.f[ai] + rest) + "."; it.en = `(${cap(aen)}.)`; it.full = right;
+    it.options = tapOpts(RP[ai], ["me", "te", "se", "nos"].filter(p => p !== RP[ai]).map(p => ({ text: p, tag: p === RP[qi] && ai !== qi ? "rf-switch" : "rf-pron",
+      msg: p === RP[qi] && ai !== qi ? `The question says ${RP[qi]}. You answer about ${ai === 0 ? "yourself, so me" : ai === 3 ? "your group, so nos" : "them"}: ${right}` : `${p} goes with ${PERS[RP.indexOf(p)]}. Here it is ${RP[ai]}: ${right}` })), focus);
+    return it;
+  }
+  it.lead = "Pick the right answer"; it.es = q; it.en = qen; it.full = right;
+  if (who && ai === 2) it.alts = [cap(rfChunk(inf, ai) + rest) + "."];
+  const c = [{ text: ans(V.f[ai]), tag: "rf-missing", msg: `Don't leave out ${RP[ai]}: ${right}` },
+    { text: ans(RP[ai] + " " + V.f[ai === 2 ? 0 : 2]), tag: "rf-form", msg: `${RP[ai]} goes with the ${PERS[ai]} form: ${rfChunk(inf, ai)}.` }];
+  if (qi !== ai) c.push({ text: ans(rfChunk(inf, qi)), tag: "rf-switch", msg: `That repeats the question. ${RF_SW}` });
+  else c.push({ text: ans("me " + V.f[ai]), tag: "rf-pron", msg: `${who.trim()} goes with ${RP[ai]}: ${right}` });
+  it.options = tapOpts(right, c, focus);
+  return it;
+}
+// gustar + a reflexive verb: ¿Te gusta levantarte temprano? → Sí, me gusta levantarme temprano.
+const RF_GU = [["levantarse", "temprano", "getting up early"], ["acostarse", "tarde", "going to bed late"], ["ducharse", "por la mañana", "having a shower in the morning"],
+  ["ducharse", "con agua fría", "cold showers"], ["despertarse", "temprano", "waking up early"], ["relajarse", "en la playa", "relaxing at the beach"], ["vestirse", "rápido", "getting dressed quickly"]];
+const RF_GRULE = "After gusta the verb stays whole (levantar), and the -se on the end changes to the person: levantarme (me), levantarte (te), levantarse (él / ella).";
+function rfGustar(focus, lv) {
+  const [inf, rest, ren] = pickFresh(RF_GU, "rfg", 3), neg = Math.random() < 0.35, third = lv > 0 && Math.random() < 0.35, F = pick(["Ana", "Lucía", "Sofía"]);
+  const q = third ? `¿A ${F} le gusta ${rfInf(inf, "se")} ${rest}?` : `¿Te gusta ${rfInf(inf, "te")} ${rest}?`, qen = third ? `Does ${F} like ${ren}?` : `Do you like ${ren}?`;
+  const a = third ? `${neg ? "No, a" : "Sí, a"} ${F} ${neg ? "no " : ""}le gusta ${rfInf(inf, "se")} ${rest}.` : `${neg ? "No, no" : "Sí,"} me gusta ${rfInf(inf, "me")} ${rest}.`;
+  const it = { kind: "tap", type: "choice", topic: "rf", stat: "reflexive: gustar + -se verbs", focus: focus || null, tested: ["rf-gustar"], mq: qen, explain: `${q} → ${a} ${RF_GRULE}` };
+  const kind = pick(["qblank", "ans", "ans", "say"]);
+  const qp = third ? "se" : "te";
+  if (kind === "qblank") {
+    it.lead = "Pick the missing verb"; it.es = q.replace(rfInf(inf, qp), "___"); it.en = qen; it.full = q;
+    it.options = tapOpts(rfInf(inf, qp), [...["me", "te", "se"].filter(p => p !== qp).map(p => ({ text: rfInf(inf, p), tag: "rf-gustar", msg: `${third ? F + " (she)" : "You (te)"} → ${rfInf(inf, qp)}. ${RF_GRULE}` })),
+      { text: rfChunk(inf, third ? 2 : 1), tag: "rf-gustar", msg: `After gusta the verb stays whole: ${rfInf(inf, qp)}, not ${rfChunk(inf, third ? 2 : 1)}.` }], focus);
+  } else if (kind === "say") {
+    it.lead = "Say it in Spanish"; it.es = qen; it.esLang = "en"; it.en = ""; it.full = q;
+    it.options = tapOpts(q, [{ text: q.replace(rfInf(inf, qp), rfInf(inf, qp === "te" ? "se" : "me")), tag: "rf-gustar", msg: RF_GRULE },
+      { text: q.replace(" gusta ", " gustan "), tag: "gq-agree", msg: "An action always takes gusta." },
+      { text: third ? `¿${F} gusta ${rfInf(inf, "se")} ${rest}?` : `¿Tú gustas ${rfInf(inf, "te")} ${rest}?`, tag: "gq-pron", msg: third ? "Gustar needs a and le: ¿A Ana le gusta…?" : "Gustar works backwards. Say ¿Te gusta…?, not ¿Tú gustas…?" }], focus);
+  } else {
+    Object.assign(it, POL(neg)); it.lead = "Pick the right answer"; it.es = q; it.en = qen; it.full = a;
+    const L = third ? (neg ? `No, a ${F} no le gusta` : `Sí, a ${F} le gusta`) : (neg ? "No, no me gusta" : "Sí, me gusta");
+    const c = [{ text: `${L} ${rfInf(inf, third ? "me" : "te")} ${rest}.`, tag: "rf-gustar", msg: third ? `It's about ${F}, so ${rfInf(inf, "se")}. ${RF_GRULE}` : `You answer about yourself, so ${rfInf(inf, "me")}. ${RF_GRULE}` },
+      { text: `${L} ${rfChunk(inf, third ? 2 : 0)} ${rest}.`, tag: "rf-gustar", msg: `After gusta the verb stays whole: ${rfInf(inf, third ? "se" : "me")}.` }];
+    if (!third) c.push({ text: `${neg ? "No, no te" : "Sí, te"} gusta ${rfInf(inf, "me")} ${rest}.`, tag: "rf-switch", msg: "You answer about yourself: me gusta, not te gusta." });
+    else c.push({ text: `${L} ${rfInf(inf, "te")} ${rest}.`, tag: "rf-gustar", msg: `It's about ${F}, so ${rfInf(inf, "se")}.` });
+    it.options = tapOpts(a, c, focus);
+  }
+  return it;
+}
+function makeRF(focus, any) {
+  const sel = any ? "mix" : state.settings.rfset || "words", lv = levelOf("rf");
+  let set = sel === "mix" || !RF_TABS.some(t => t[0] === sel) ? pick(["words", "pron", "pron", "form", "form", "ask", "ask", "gustar"]) : sel;
+  if (focus && RF_SET_OF[focus] && (sel === "mix" || RF_SET_OF[focus] === set)) set = RF_SET_OF[focus]; else focus = null;
+  return set === "words" ? rfWords(focus, lv) : set === "ask" ? rfAsk(focus, lv) : set === "gustar" ? rfGustar(focus, lv) : rfSentence(focus, lv, set);
+}
+// games: match questions to answers
+function rfFun(kind, base) {
+  const ps = shuffle(RF_QA.filter(q => q[9] === 0)).slice(0, 4).map(Q => { const [q, , inf, , ai, who, rest, , hs] = Q;
+    return [q, cap(who + rfChunk(inf, ai) + rest.replace("{H}", hs ? hs[0] : "").replace("{T}", "mañana").replace("{N}", "Ana").replace("{F}", "Lucía")) + ".", ""]; });
+  if (kind === "match") return { ...base, type: "match", stat: "games: question and answer", lead: "Match each question to its answer", hint: "Tap one side, then its partner.", long: true, pairs: ps,
+    full: ps.map(w => w[0]).join(" "), mq: "Match the questions and answers", explain: ps.map(w => `${w[0]} → ${w[1]}`).join(" · ") };
+  const w = ps[0];
+  return { ...base, type: "choice", stat: "games: listen and answer", lead: "Listen to the question, then tap the best answer", es: w[0], en: "", full: w[0], mq: w[1], listen: true,
+    explain: `${w[0]} → ${w[1]}`, options: tapOpts(w[1], ps.slice(1).map(o => ({ text: o[1], tag: "other", msg: `You heard ${w[0]} That answer goes with ${o[0]}` })), null) };
+}
 /* ----- greetings (casual, Latin American, tú) ----- */
 // [spanish, english, picture, tag, level (0 = first words, 1 = a bit more)]
 const GR_WORDS = [
@@ -3097,11 +3292,11 @@ function renderCOPanel() {
 }
 function makeX(focus) {
   if (topic === "mixq") return makeMixQ(focus);
-  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
+  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "rf" ? makeRF(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
 }
 
 /* ----- rendering for these items ----- */
-const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet" };
+const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet", rf: "Reflexive verbs" };
 function renderTap(box, it) {
   if (it.polText) box.append(el("div", {}, el("span", { class: "pol " + it.pol }, it.polText)));
   box.append(el("p", { class: "en" }, el("b", {}, it.lead), it.en ? " · " + it.en : ""));
@@ -3146,8 +3341,10 @@ function verbSel() {
   const v = state.settings.verb2;
   return (Array.isArray(v) ? v : (v && v !== "mix" ? [v] : [])).filter(x => V2[x] || x === "gustar");
 }
+const VMODES = [["sent", "In sentences"], ["conj", "Conjugations only"], ["mix", "Mix"]];
 function renderVerbPanel() {
   const st = state.settings, chosen = verbSel(), vc = $("#v2chips"); vc.replaceChildren();
+  segButtons("#v2mode", VMODES, st.vmode || "sent", "vmode");
   const setV = list => { st.verb2 = list; scheduleSave(); renderVerbPanel(); if (topic === "verbs") { source = { kind: "built" }; newRound(); focusQueue.left = 0; next(); } };
   vc.append(el("button", { class: "chip", "aria-pressed": String(!chosen.length), onclick: () => setV([]) }, "All verbs"));
   for (const v of VERB_ALL) vc.append(el("button", { class: "chip", "aria-pressed": String(chosen.includes(v)), title: "Tap to add or remove",
@@ -3179,7 +3376,8 @@ function renderVerbPanel() {
       el("p", {}, el("b", { class: "pr" }, "o→ue"), " probar, poder, dormir: pruebo, puedo, duermo… but nosotros probamos, podemos, dormimos."),
       el("p", {}, el("b", { class: "pr" }, "u→ue"), " jugar (to play): juego, juegas, juega… but nosotros jugamos. Only jugar does this."),
       el("p", {}, el("b", { class: "pr" }, "e→ie"), " pensar, preferir, despertarse: pienso, prefiero, me despierto… but nosotros pensamos."),
-      el("p", {}, el("b", { class: "pr" }, "-se verbs"), " levantarse, despertarse, relajarse: me levanto, te levantas, se levanta, nos levantamos, se levantan."));
+      el("p", {}, el("b", { class: "pr" }, "-se verbs"), " levantarse, ducharse, vestirse, acostarse, llamarse…: me levanto, te levantas, se levanta, nos levantamos, se levantan. The Reflexive verbs tab practises these."),
+      el("p", {}, "Tip: pick ", el("b", {}, "Conjugations only"), " to drill just the forms (yo me levanto, tú te levantas…). Tick one verb to drill it, or several to mix them."));
   }
 }
 function segButtons(id, tabs, cur, key) {
@@ -3316,6 +3514,19 @@ function renderGGPanel() {
     el("p", {}, "Switch when you answer: a ti te → ", b("a mí me"), ", tu hermano → ", b("mi hermano"), ", a ustedes les → ", b("a nosotros nos"), ". le and les stay the same."),
     el("p", {}, PAIRS));
 }
+function renderRFPanel() {
+  const sel = state.settings.rfset || "words"; segButtons("#rfsets", RF_TABS, sel, "rfset");
+  const box = $("#rfcheat"); box.replaceChildren();
+  const b = t => el("b", { class: "es-i" }, t), lv = levelOf("rf");
+  box.append(el("h2", {}, "Reflexive verbs · me levanto, te levantas…"), el("p", {}, RF_RULE),
+    el("div", { class: "cheat-grid" }, PERS.map((p, j) => el("div", {}, p + " ", el("b", { class: "pr" }, RP[j]), " ", el("b", { class: "vb" }, V2.levantarse.f[j])))));
+  if (sel === "ask") box.append(el("h3", {}, "Ask and answer"), el("div", { class: "cheat-grid" }, RF_QA.filter(q => q[9] <= lv).slice(0, 6).map(q => el("div", {}, b(q[0]), " → ", b(cap(q[5] + rfChunk(q[2], q[4]) + q[6].replace("{H}", q[8] ? q[8][0] : "").replace("{T}", "mañana").replace("{N}", "Ana").replace("{F}", "Lucía")) + ".")))),
+    el("p", {}, RF_SW));
+  else if (sel === "gustar") box.append(el("h3", {}, "gustar + a reflexive verb"), el("p", {}, b("¿Te gusta levantarte temprano?"), " → ", b("Sí, me gusta levantarme temprano."), " / ", b("No, no me gusta levantarme temprano.")), el("p", {}, RF_GRULE));
+  else box.append(el("h3", {}, "Daily routine · tap to hear"), el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, RF_WORDS.filter(w => w[4] <= lv).map(w => sayChip(w[0], `${w[2]} ${w[1]}`))),
+    el("p", {}, "Stem changes: ", b("me despierto"), " (e→ie), ", b("me visto"), " (e→i), ", b("me acuesto"), " (o→ue). Not with nosotros: ", b("nos despertamos"), "."),
+    el("p", {}, "Without -se the verb is done to something else: ", b("levanto pesas"), " (I lift weights), ", b("me levanto"), " (I get up)."));
+}
 function renderGRPanel() {
   const sel = state.settings.grset || "words"; segButtons("#grsets", GR_TABS, sel, "grset");
   const box = $("#grcheat"); box.replaceChildren();
@@ -3336,7 +3547,7 @@ function renderGRPanel() {
 }
 function applyXSettings() {
   document.querySelectorAll("#qwmodes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === (state.settings.qw || "mix")));
-  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel();
+  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderRFPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel(); if ($("#tab-body")) markBodyTab();
 }
 
 /* ---------- gustar: build the question from tiles (worksheet style) ---------- */
@@ -3489,7 +3700,7 @@ for (const t of GG_THINGS.flat()) { const w = t[0].split(" "); const k = w.lengt
 for (const [k, v] of Object.entries({ "más": "more", "o": "or", "qué": "what", "cuáles": "which ones", "cuál": "which one", "tu": "your", "tus": "your (more than one)", "mi": "my", "mis": "my (more than one)",
   "mí": "me (after a)", "ti": "you (after a)", "a": "to (a mí = to me)", "papas": "potatoes", "fritas": "fried" })) GLOSS[k] = GLOSS[k] || v;
 for (const [k, v] of [["todos", "all / every"], ["días", "days"], ["viernes", "Friday(s)"], ["fruta", "fruit"], ["por", "in / for / through"], ["escuela", "school"], ["rápido", "fast"], ["kilómetros", "kilometres"], ["perro", "dog"], ["hermana", "sister"], ["almuerzo", "lunch / I have lunch"], ["agua", "water"], ["libro", "book"], ["clase", "class"], ["traer", "to bring"], ["gorra", "cap"], ["mochila", "backpack"], ["paraguas", "umbrella"], ["lentes", "glasses"], ["sol", "sun"], ["chaqueta", "jacket"], ["invierno", "winter"], ["fiesta", "party"], ["parque", "park"], ["comida", "food"]]) GLOSS[k] = GLOSS[k] || v;
-for (const [inf, V] of Object.entries(V2)) { GLOSS[inf] = V.m; V.f.forEach((f, j) => { GLOSS[f] = `${V.m.replace(/^to /, "")} · ${PERS[j]} form of ${inf}`; }); }
+for (const [inf, V] of Object.entries(V2)) { GLOSS[inf] = V.m; V.f.forEach((f, j) => { if (V.refl && GLOSS[f] && !/form of/.test(GLOSS[f])) return; GLOSS[f] = `${V.m.replace(/^to /, "")} · ${PERS[j]} form of ${inf}`; }); }
 SER.forEach((f, j) => { GLOSS[f] = GLOSS[f] || `to be · ${PERS[j]} form of ser`; }); ESTAR.forEach((f, j) => { GLOSS[f] = `to be (place / feeling) · ${PERS[j]} form of estar`; });
 
 /* ----- formats for the new topics: tap / type / build ----- */
@@ -3497,7 +3708,7 @@ const FMT_NAMES = [["mix", "Mix"], ["tap", "Tap the answer"], ["type", "Type it"
 const NO_LOWER = new Set([...NAMES.map(n => n.toLowerCase()), "lima", "bogotá"]);
 const LEVEL_NAME = ["⭐ Easy", "⭐⭐ Medium", "⭐⭐⭐ Hard"];
 const DIFF_NAMES = [["auto", "Auto (grows with you)"], ["0", "Easy"], ["1", "Medium"], ["2", "Hard"]];
-const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"]];
+const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"], ["panel-rf", "rf"]];
 const DIFF_HELP = { ab: "Easy: short words to spell. Medium and Hard add longer words, names and ll, ñ, rr.", time: "Hard: no digital time, any 5 minutes, and you type the time yourself.", co: "Easy: the most common countries. Medium adds the rest of Latin America and more of Europe. Hard adds the rest." };
 function diffOf(t) { const d = (state.settings.diff || {})[t]; return d == null ? "auto" : d; }
 function renderDiffSegs() {
@@ -3591,18 +3802,19 @@ function renderFmtSegs() {
 }
 
 /* ----- general quiz builder ----- */
-const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
+const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["conj", "Verb conjugations only"], ["rf", "Reflexive verbs"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
 const QB_FMTS = [["tap", "Tap the answer"], ["type", "Type it"], ["build", "Build the sentence"]];
 function qbConf() {
   const q = state.settings.qbuild || (state.settings.qbuild = {});
-  if (!Array.isArray(q.topics)) q.topics = QB_TOPICS.map(t => t[0]).filter(k => k !== "clock");
+  if (!Array.isArray(q.topics)) { q.topics = QB_TOPICS.map(t => t[0]).filter(k => k !== "clock" && k !== "conj"); q.rf = 1; }
+  if (!q.rf) { q.rf = 1; if (QB_TOPICS.every(([k]) => k === "rf" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("rf")) q.topics.push("rf"); }
   if (!Array.isArray(q.verbs)) q.verbs = [];
-  if (!q.gg) { q.gg = 1; if (QB_TOPICS.every(([k]) => k === "gg" || k === "sh" || k === "sports" || q.topics.includes(k)) && !q.topics.includes("gg")) q.topics.push("gg"); }
-  if (!q.hb) { q.hb = 1; if (QB_TOPICS.every(([k]) => k === "sh" || k === "sports" || q.topics.includes(k)) && !q.topics.includes("sh")) q.topics.push("sh"); }
-  if (!q.sp) { q.sp = 1; if (QB_TOPICS.every(([k]) => k === "sports" || q.topics.includes(k)) && !q.topics.includes("sports")) q.topics.push("sports"); }
-  if (!q.co) { q.co = 1; if (QB_TOPICS.every(([k]) => k === "co" || k === "gr" || k === "ab" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("co")) q.topics.push("co"); }
-  if (!q.ab) { q.ab = 1; if (QB_TOPICS.every(([k]) => k === "ab" || k === "co" || k === "gr" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("ab")) q.topics.push("ab"); }
-  if (!q.gr) { q.gr = 1; if (QB_TOPICS.every(([k]) => k === "gr" || k === "ab" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("gr")) q.topics.push("gr"); }
+  if (!q.gg) { q.gg = 1; if (QB_TOPICS.every(([k]) => k === "gg" || k === "sh" || k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("gg")) q.topics.push("gg"); }
+  if (!q.hb) { q.hb = 1; if (QB_TOPICS.every(([k]) => k === "sh" || k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("sh")) q.topics.push("sh"); }
+  if (!q.sp) { q.sp = 1; if (QB_TOPICS.every(([k]) => k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("sports")) q.topics.push("sports"); }
+  if (!q.co) { q.co = 1; if (QB_TOPICS.every(([k]) => k === "co" || k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("co")) q.topics.push("co"); }
+  if (!q.ab) { q.ab = 1; if (QB_TOPICS.every(([k]) => k === "ab" || k === "co" || k === "gr" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("ab")) q.topics.push("ab"); }
+  if (!q.gr) { q.gr = 1; if (QB_TOPICS.every(([k]) => k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("gr")) q.topics.push("gr"); }
   if (q.topics.includes("gustar")) { q.topics = q.topics.filter(t => t !== "gustar"); if (!q.topics.includes("verbs")) { q.topics.push("verbs"); q.verbs = ["gustar"]; } else if (q.verbs.length && !q.verbs.includes("gustar")) q.verbs.push("gustar"); }
   if (!Array.isArray(q.fmts) || !q.fmts.length) q.fmts = QB_FMTS.map(f => f[0]);
   return q;
@@ -3610,7 +3822,7 @@ function qbConf() {
 function makeMixQ(focus) {
   const q = qbConf(), t = pick(q.topics.length ? q.topics : QB_TOPICS.map(x => x[0]));
   const ft = focus ? (XTOPIC[focus] || (BUILT_TAGS.includes(focus) ? "gustar" : null)) : null;
-  const f = ft && (ft === t || ((ft === "nouns" || ft === "time") && (WORDSET_OF(focus) === t || focus === "vocab-gender" && NOUNSETS[t] || focus === "lowercase" && (t === "days" || t === "months")))) ? focus : null;
+  const f = ft && (ft === t || (t === "conj" && ft === "verbs") || ((ft === "nouns" || ft === "time") && (WORDSET_OF(focus) === t || focus === "vocab-gender" && NOUNSETS[t] || focus === "lowercase" && (t === "days" || t === "months")))) ? focus : null;
   let it;
   if (t === "gustar") {
     it = q.fmts.includes("build") && (q.fmts.length === 1 || Math.random() < 0.3) ? makeBuild(f) : makeStarter({ focus: f });
@@ -3624,7 +3836,8 @@ function makeMixQ(focus) {
   else if (t === "gr") it = makeGR(f);
   else if (t === "co") it = makeCO(f, true);
   else if (t === "ab") it = makeAB(f, true, q.fmts);
-  else if (t === "verbs") { const keep = state.settings.verb2; state.settings.verb2 = q.verbs; try { it = makeVerb(f); } finally { state.settings.verb2 = keep; } }
+  else if (t === "rf") it = makeRF(f, true);
+  else if (t === "verbs" || t === "conj") { const keep = state.settings.verb2; state.settings.verb2 = q.verbs; try { it = makeVerb(f, t === "conj" ? "conj" : "sent"); } finally { state.settings.verb2 = keep; } }
   else if (t === "time") it = makeTime(f);
   else if (t === "clock") return makeClockHard(focus && /^time-/.test(focus) ? focus : null);
   else if (t === "days" || t === "months") it = makeSeq(t, f);
@@ -3645,7 +3858,10 @@ function renderQBPanel() {
   box.append(group("Topics", allT ? "(all ticked)" : q.topics.length ? `(${q.topics.length} ticked)` : "(tick at least one)", [
     allBtns(() => { q.topics = QB_TOPICS.map(t => t[0]); changed(); }, () => { q.topics = []; changed(); }, allT, !q.topics.length),
     ...QB_TOPICS.map(([k, n]) => chip(q.topics.includes(k), n, () => { toggle(q.topics, k, false); changed(); }))]));
-  if (q.topics.includes("verbs")) box.append(group("Which verbs", q.verbs.length ? `(${q.verbs.length} ticked)` : "(none ticked = all verbs)", [
+  const vOn = q.topics.includes("verbs") || q.topics.includes("conj"), vOther = q.topics.filter(k => k !== "verbs" && k !== "conj");
+  if (vOn) box.append(group("Which verbs", q.verbs.length ? `(${q.verbs.length} ticked)` : "(none ticked = all verbs)", [
+    vOther.length ? el("div", { class: "qbonly" }, el("span", {}, `Your quiz also has ${vOther.length} other topic${vOther.length > 1 ? "s" : ""}, so most questions won't be about these verbs.`),
+      el("button", { class: "btn", onclick: () => { q.topics = q.topics.filter(k => k === "verbs" || k === "conj"); changed(); } }, "Only verbs")) : null,
     allBtns(() => { q.verbs = [...VERB_ALL]; changed(); }, () => { q.verbs = []; changed(); }, q.verbs.length === VERB_ALL.length, !q.verbs.length),
     ...VERB_ALL.map(v => chip(q.verbs.includes(v), v, () => { toggle(q.verbs, v, false); changed(); }))]));
   box.append(group("Formats", allF ? "(all ticked)" : "", QB_FMTS.map(([k, n]) => chip(q.fmts.includes(k), n, () => { toggle(q.fmts, k, true); changed(); }))));
@@ -3719,16 +3935,20 @@ function renderPlayBar() {
   $("#gchips").replaceChildren(...GAME_KINDS.map(([k, n]) => el("button", { class: "chip", type: "button", "aria-pressed": String(gs.includes(k)),
     onclick: () => { state.settings.games = gs.includes(k) ? gs.filter(x => x !== k) : [...gs, k]; redo(); } }, n)));
 }
-function funPool(t, depth = 0) {
+function funPool(t, depth = 0, conjOnly = false) {
   const N = list => list.map(w => [w[0], w[1], /\p{Extended_Pictographic}/u.test(w[2] || "") ? w[2] : ""]);
   if (NOUNSETS[t]) return N(NOUNSETS[t]);
   switch (t) {
     case "nouns": { const sel = state.settings.nouns || "face"; return N(sel === "mix" || !NOUNSETS[sel] ? Object.values(NOUNSETS).flat() : nounList(sel)); }
     case "sh": return [...N(SH_PICS), ...N(SH_ACTS), ...N(SP_ALLW), ...FQ.map(f => [f[0], f[1], ""])];
     case "sports": return N(SP_ALLW);
+    case "conj": return funPool("verbs", depth, true);
+    case "rf": return RF_WORDS.map(w => [w[0], w[1], w[2]]);
     case "verbs": {
       // one verb picked: games use its forms (puedo = yo · poder), so nothing else sneaks in
       const all = depth ? (qbConf().verbs || []) : verbSel(), v = all.filter(x => V2[x]);
+      // conjugations only: games use the forms of the picked verbs (or all verbs)
+      if (conjOnly || (!depth && state.settings.vmode === "conj")) return (v.length ? v : Object.keys(V2)).flatMap(k => V2[k].f.map((_, j) => [vChunk(V2[k], j), `${PERS[j]} · ${k}`, ""]));
       if (all.length === 1 && all[0] === "gustar") return [["me gusta", "I like", ""], ["te gusta", "you like (tú)", ""], ["le gusta", "he / she likes", ""], ["nos gusta", "we like", ""], ["les gusta", "they like", ""]];
       if (v.length === 1) return V2[v[0]].f.map((_, j) => [vChunk(V2[v[0]], j), `${PERS[j]} · ${v[0]}`, ""]);
       return (v.length > 1 ? v : Object.keys(V2)).map(k => [k, V2[k].m, ""]);
@@ -3763,6 +3983,7 @@ function timePool() {
 function funUnique(list) { const a = new Set(), b = new Set(), out = []; for (const w of shuffle(list)) { const k1 = w[0].toLowerCase(), k2 = w[1].toLowerCase(); if (a.has(k1) || b.has(k2)) continue; a.add(k1); b.add(k2); out.push(w); } return out; }
 function funItem() {
   if (!funOn() || source.kind !== "built" || focusQueue.left > 0 || topic === "custom") return null;
+  { const w = fmtsWanted(); if (w && !w.includes("tap") && playMode() !== "games") return null; } // "Type it" only: no tapping games
   const en = gamesOn(), mOn = en.includes("match");
   if (playMode() === "all" && Math.random() < 0.45) return null;
   // gustar questions: only question-and-answer games, never plain word (noun) matching
@@ -3771,6 +3992,9 @@ function funItem() {
   // greetings: sometimes match / hear what someone says and pick the reply
   if (topic === "gr" && Math.random() < 0.4) { const ks = ["match", "listen"].filter(k => en.includes(k)); if (ks.length) { const k = pick(ks);
     return grFun(k, { kind: "tap", topic: "gr", fun: k, tested: [], noBuild: true, noGloss: true, focus: null }); } }
+  // reflexive verbs: sometimes match / hear a question and pick the answer
+  if (topic === "rf" && Math.random() < 0.4) { const ks = ["match", "listen"].filter(k => en.includes(k)); if (ks.length) { const k = pick(ks);
+    return rfFun(k, { kind: "tap", topic: "rf", fun: k, tested: [], noBuild: true, noGloss: true, focus: null }); } }
   // alphabet: letter names, hear a letter, or which picture starts with it
   if (topic === "ab") { const ks = ["match", "listen", "pic"].filter(k => en.includes(k)); if (!ks.length) return null; const k = pick(ks);
     return abFun(k, { kind: "tap", topic: "ab", fun: k, tested: [], noBuild: true, noGloss: true, focus: null }); }
@@ -3843,11 +4067,31 @@ function renderSoundControls() {
 let cur = null, answered = false, lastInput = null;
 const ROUND = 10;
 let round = { n: 0, right: 0, missed: [] };
-const newRound = () => { round = { n: 0, right: 0, missed: [] }; };
+// no repeats: a question asked this round, or in the round before, is skipped (as long as there are other questions to ask)
+const seenQ = { now: new Set(), last: new Set() };
+const newRound = () => { round = { n: 0, right: 0, missed: [] }; if (seenQ.now.size) { seenQ.last = seenQ.now; seenQ.now = new Set(); } };
+const qKey = it => it ? norm(String(it.full || it.es || "")) : "";
+// the formats picked (Build a quiz ticks, or a tab's Format buttons): tap / type / build
+function fmtsWanted() { const f = topic === "mixq" ? qbConf().fmts : !state.settings.fmt || state.settings.fmt === "mix" ? null : [state.settings.fmt]; return f && f.length && f.length < 3 ? f : null; }
+const fmtOfItem = it => !it ? null : it.type === "build" ? "build" : ["typed", "fill", "translate"].includes(it.type) ? "type" : "tap";
+function freshItem(make) {
+  // 1st choice: a new question in a picked format. Then: a picked format. Then: anything new.
+  const want = topic === "gustar" || topic === "custom" ? null : fmtsWanted();
+  let it = null, okFmt = null, okNew = null;
+  for (let t = 0; t < 60; t++) {
+    it = make(); const k = qKey(it), isNew = !k || (!seenQ.now.has(k) && !seenQ.last.has(k)), fmtOK = !want || want.includes(fmtOfItem(it));
+    if (isNew && fmtOK) { okFmt = it; break; }
+    if (fmtOK && !okFmt && !seenQ.now.has(k)) okFmt = it;
+    if (isNew && !okNew) okNew = it;
+    if (t >= 25 && (okFmt || (!want && okNew))) break;
+  }
+  it = okFmt || okNew || it; const k = qKey(it); if (k) seenQ.now.add(k);
+  return it;
+}
 function next() {
   answered = false;
   if (source.kind === "built" && round.n >= ROUND) { cur = { kind: "roundEnd" }; renderRoundEnd(); return; }
-  cur = source.kind === "set" ? makeSetItem() : (funItem() || makeItem(focusQueue.left > 0 ? { focus: focusQueue.tag } : {}));
+  cur = source.kind === "set" ? makeSetItem() : freshItem(() => funItem() || makeItem(focusQueue.left > 0 ? { focus: focusQueue.tag } : {}));
   if (focusQueue.left > 0 && source.kind === "built") focusQueue.left--;
   renderQuiz();
 }
@@ -4100,6 +4344,7 @@ function practise(tag) {
   if (t === "verbs" && /^(stem|refl)/.test(tag)) state.settings.verb2 = [];
   if (t === "qw") state.settings.qw = "mix";
   if (t === "gr" && GR_SET_OF[tag] && state.settings.grset !== "mix") state.settings.grset = GR_SET_OF[tag];
+  if (t === "rf" && RF_SET_OF[tag] && state.settings.rfset !== "mix") state.settings.rfset = RF_SET_OF[tag];
   if (t === "gustar") { const vs = verbSel(); if (vs.length && !vs.includes("gustar")) state.settings.verb2 = [...vs, "gustar"]; }
   const tt = t === "gustar" ? "verbs" : t;
   topic = tt; source = { kind: "built" }; newRound(); focusQueue.tag = tag; focusQueue.left = ROUND; selectTab(tt, false); applySettings(); next();
@@ -4134,7 +4379,7 @@ function applySettings() {
 $("#modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.mode = b.dataset.mode; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#levels").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.level = b.dataset.l; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#tenses").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.tenses = b.dataset.t; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
-const TABS = ["built", "mixq", "ab", "qw", "verbs", "se", "nouns", "time", "sh", "gg", "gr", "co", "custom"];
+const TABS = ["built", "mixq", "ab", "qw", "verbs", "rf", "se", "nouns", "time", "sh", "gg", "gr", "co", "custom"];
 function selectTab(which, reset = true) {
   if (!TABS.includes(which) || which === "built") which = "mixq";
   for (const t of TABS) { $("#tab-" + t).setAttribute("aria-selected", t === which); $("#panel-" + t).hidden = t !== which; }
@@ -4146,8 +4391,12 @@ function selectTab(which, reset = true) {
     if (state.settings.tab !== which) { state.settings.tab = which; scheduleSave(); }
     $("#quiz").hidden = false;
   } else $("#quiz").hidden = source.kind !== "set";
+  markBodyTab();
 }
 for (const t of TABS) $("#tab-" + t).addEventListener("click", () => selectTab(t));
+// Body & face: a shortcut to Nouns > The body (The face is one tap away there)
+$("#tab-body").addEventListener("click", () => { if (!["body", "face"].includes(state.settings.nouns)) state.settings.nouns = "body"; scheduleSave(); applySettings(); topic = ""; selectTab("nouns"); });
+function markBodyTab() { const on = topic === "nouns" && ["body", "face"].includes(state.settings.nouns); $("#tab-body").setAttribute("aria-selected", String(on)); if (on) $("#tab-nouns").setAttribute("aria-selected", "false"); }
 const restart = () => { source = { kind: "built" }; newRound(); focusQueue.left = 0; next(); };
 $("#gq").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.gq = b.dataset.g; scheduleSave(); applySettings(); restart(); });
 $("#qwmodes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.qw = b.dataset.q; scheduleSave(); applySettings(); restart(); });
@@ -4326,7 +4575,6 @@ for (const [inf, m, f, ch, note] of [
   ["empezar", "to start", ["empiezo", "empiezas", "empieza", "empezamos", "empiezan"], "e→ie"],
   ["volver", "to come back", ["vuelvo", "vuelves", "vuelve", "volvemos", "vuelven"], "o→ue"],
   ["almorzar", "to have lunch", ["almuerzo", "almuerzas", "almuerza", "almorzamos", "almuerzan"], "o→ue"],
-  ["llamarse", "to be called (your name)", null, null, "me llamo = my name is (I call myself)."],
 ]) addConj(inf, { m, f, ch, note });
 for (const [inf, m] of [["hablar", "to speak"], ["estudiar", "to study"], ["trabajar", "to work"], ["vivir", "to live"], ["comer", "to eat"], ["beber", "to drink"],
   ["llegar", "to arrive"], ["caminar", "to walk"], ["cocinar", "to cook"], ["viajar", "to travel"], ["bailar", "to dance"], ["cantar", "to sing"], ["escuchar", "to listen (to)"],
@@ -4439,7 +4687,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-03-map1";
+const BUILD = "2026-12-04-rf1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
