@@ -1338,7 +1338,7 @@ const XT_GG = {
   "gg-switch": "Switch when you answer: a ti te → a mí me, tu → mi", "gg-qword": "Qué (gusta) or Cuáles (gustan)?",
   "gq-agree": "gusta or gustan in a question (¿Te gustan los perros?)", "gq-pron": "te / le / les in a question", "gq-yesno": "Answering sí / no: Sí, me gusta…",
   "gq-neg": "Two no's: No, no me gusta…", "gq-que": "¿Qué te gusta hacer? (asking what someone likes)", "gq-inf": "Answering ¿Qué te gusta…? (me gusta nadar)",
-  "gq-quien": "¿A quién le gusta…? (who likes…?)", "gq-a": "Don't forget a: ¿A quién…? / A mi hermano le…" };
+  "gq-quien": "¿A quién le gusta…? (who likes…?)", "gq-verb": "gusta + verb: me gusta nadar (not nado / nadando)", "gq-a": "Don't forget a: ¿A quién…? / A mi hermano le…" };
 const XT_GR = { "gr-hi": "Saying hi (hola)", "gr-how": "How are you? and answers (¿Qué tal? Bien, gracias)", "gr-meet": "Meeting someone (me llamo, mucho gusto, igualmente)",
   "gr-reply": "Picking the right reply (gracias → de nada)", "gr-bye": "Saying bye (chao, hasta luego, nos vemos)", "gr-time": "Buenos días, buenas tardes or buenas noches?" };
 const XT_CO = { "co-eu": "Countries in Europe", "co-na": "USA, Canada and Mexico", "co-ca": "Central America and the Caribbean", "co-sa": "South America",
@@ -2250,9 +2250,9 @@ const GG_CUALES = "¿Cuáles…? is plural (which ones), so it takes gustan: ¿C
 const ggAgree = t => t[2] === "p" ? `In the answer, ${t[0]} is more than one thing, so it is gustan. (The question used gusta because qué is one choice.)` : t[2] === "inf" ? `${cap(t[0])} is an action, and actions always take gusta.` : `${cap(t[0])} is one thing, so it is gusta.`;
 const GG_PRON_FIX = { "a mí": "me", "a ti": "te", "a nosotros": "nos", "a ustedes": "les" };
 const ggPronWhy = (who, p) => `${cap(who)} goes with ${p}. ${PAIRS}.`;
-const GG_TABS = [["yn", "¿Te gusta…?"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["mix", "Mix"]];
+const GG_TABS = [["yn", "¿Te gusta…?"], ["verbs", "Me gusta + verb"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["mix", "Mix"]];
 const GG_SET_OF = { "gg-que": "ask", "gg-cuales": "ask", "gg-qpron": "ask", "gg-ans": "answer", "gg-apron": "answer", "gg-switch": "answer", "gg-qword": "qword",
-  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who" };
+  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who", "gq-verb": "verbs" };
 function ggPair(onlyPl) {
   const g = onlyPl ? GG_THINGS[pick([0, 1, 2])].filter(t => t[2] === "p") : pick(GG_THINGS);
   return shuffle(g).slice(0, 2);
@@ -2500,10 +2500,67 @@ function gqFun(kind, base) {
   return { ...base, type: "choice", stat: "games: listen and answer", lead: "Listen to the question, then tap the best answer", es: w[0], en: "", full: w[0], mq: w[1], listen: true,
     explain: `${w[0]} → ${w[1]}`, options: tapOpts(w[1], ps.slice(1).map(o => ({ text: o[1], tag: "other", msg: `You heard ${w[0]} That answer goes with ${o[0]}` })), null) };
 }
+// gustar + a verb, every person: me gusta nadar, ¿Te gusta bailar?, A nosotros nos gusta correr
+const GV_VERBS = ["bailar", "caminar", "correr", "nadar", "comer", "tomar", "beber", "mirar", "ver", "esquiar", "entrenar", "bucear", "surfear", "escalar", "patinar", "jugar", "practicar", "tocar", "aprender"];
+const GV_SOLO = ["bailar", "caminar", "correr", "nadar", "comer", "esquiar", "entrenar", "bucear", "surfear", "escalar", "patinar"];
+const GV_P = [["a mí", "me", "I", 0], ["a ti", "te", "you", 1], ["a él", "le", "he", 2], ["a ella", "le", "she", 2], ["a usted", "le", "you (usted)", 2], ["a nosotros", "nos", "we", 3], ["a ellos", "les", "they", 4], ["a ustedes", "les", "you all", 4]];
+const GV_RULE = "After gusta the verb stays as it is (the infinitive): me gusta nadar. Not nado, not nadando. An action always takes gusta, even two actions: me gusta nadar y correr.";
+const gvIng = inf => { const b = inf.slice(0, -2), e = inf.slice(-2); return { leer: "leyendo", ver: "viendo", dormir: "durmiendo" }[inf] || b + (e === "ar" ? "ando" : "iendo"); };
+function ggVerbs(focus, lv) {
+  const inf = pickFresh(GV_VERBS.filter(v => V2[v]), "gvv", 6), V = V2[inf], c = pickFresh(V.c.filter(x => !x[2]), "gvc" + inf, 2), act = `${inf} ${c[0]}`, aen = `to ${c[1]}`;
+  const it = { kind: "tap", type: "choice", topic: "gg", stat: "gustar questions: me gusta + verb", focus: focus || null, tested: ["gq-verb"] };
+  let kind = pick(["state", "state", "pron", "ask", "ans", "two"]);
+  if (kind === "two" && !GV_SOLO.includes(inf)) kind = "state";
+  if (kind === "state" || kind === "pron" || kind === "two") {
+    const P = pickFresh(lv ? GV_P : GV_P.filter(p => p[3] !== 4 || p[0] === "a ellos"), "gvp", 3), [a, p, en, i] = P, neg = Math.random() < 0.25, n = neg ? "no " : "";
+    const s3 = i === 2 && en !== "you (usted)", like = neg ? (s3 ? "doesn't like" : "don't like") : (s3 ? "likes" : "like");
+    const other = kind === "two" ? pick(GV_SOLO.filter(v => v !== inf && V2[v])) : null, both = other ? `${inf} y ${other}` : act;
+    const full = `${cap(a)} ${n}${p} gusta ${both}.`, enS = other ? `${cap(en)} ${like} to ${V.m.replace(/^to /, "").split(/ \(| \//)[0]} and ${V2[other].m.replace(/^to /, "").split(/ \(| \//)[0]}.` : `${cap(en)} ${like} ${aen}.`;
+    it.en = enS; it.full = full; it.mq = enS;
+    if (kind === "pron") {
+      it.lead = "Pick the little word for the person"; it.es = `${cap(a)} ${n}___ gusta ${both}.`; it.tested = ["gq-pron"];
+      it.explain = `${a} goes with ${p}. ${PAIRS}.`;
+      it.options = tapOpts(p, ["me", "te", "le", "nos", "les"].filter(x => x !== p).map(x => ({ text: x, tag: "gq-pron", msg: `${a} goes with ${p}, not ${x}. ${PAIRS}.` })), focus);
+      return it;
+    }
+    if (kind === "two") {
+      it.lead = "gusta or gustan?"; it.es = `${cap(a)} ${n}${p} ___ ${both}.`; it.explain = GV_RULE;
+      it.options = shuffle([{ text: "gusta", correct: true }, { text: "gustan", tag: "gq-verb", msg: `Two actions still take gusta: ${full}` }, { text: i === 0 ? "gusto" : "gustas", tag: "gq-verb", msg: `The person is shown by ${p}. Use gusta.` }]);
+      return it;
+    }
+    it.lead = "Pick the verb"; it.es = `${cap(a)} ${n}${p} gusta ___ ${c[0]}.`; it.explain = `${GV_RULE} ${p} gusta ${inf}.`;
+    const cands = [{ text: V.f[i], tag: "gq-verb", msg: `After gusta the verb stays as it is: ${inf}, not ${V.f[i]}.` },
+      { text: gvIng(inf), tag: "gq-verb", msg: `In English it's -ing (I like swimming), but Spanish uses the infinitive: ${p} gusta ${inf}.` }];
+    if (V.f[i] !== V.f[2]) cands.push({ text: V.f[2], tag: "gq-verb", msg: `Don't change the verb after gusta: ${inf}.` }); else cands.push({ text: V.f[0], tag: "gq-verb", msg: `Don't change the verb after gusta: ${inf}.` });
+    it.options = tapOpts(inf, cands, focus);
+    return it;
+  }
+  const W = ggWho(lv), ti = W.qp === "te" && Math.random() < 0.6, q = ti ? `¿Te gusta ${act}?` : `¿${cap(W.q)} ${W.qp} gusta ${act}?`, qen = `${W.s3 ? "Does" : "Do"} ${W.en} like ${aen}?`;
+  if (kind === "ask") {
+    it.lead = "Say it in Spanish"; it.es = qen; it.esLang = "en"; it.en = ""; it.full = q; it.mq = qen; it.alts = ti ? [`¿A ti te gusta ${act}?`] : [`¿${cap(W.qp)} gusta ${act} ${W.q}?`];
+    it.tested = ["gq-verb", "gq-pron"]; it.explain = `${ti ? "te" : W.q + " " + W.qp} + gusta + ${inf}: ${q} ${GV_RULE}`;
+    it.options = tapOpts(q, [{ text: q.replace(` ${inf} `, ` ${V.f[W.qp === "te" ? 1 : W.s3 ? 2 : 4]} `), tag: "gq-verb", msg: `After gusta the verb stays as it is: ${inf}.` },
+      { text: q.replace(" gusta ", " gustan "), tag: "gq-verb", msg: "An action always takes gusta." },
+      { text: ti ? `¿Tú gustas ${act}?` : q.replace(` ${W.qp} gusta`, ` ${W.qp === "le" ? "les" : "le"} gusta`), tag: "gq-pron", msg: ti ? "Gustar works backwards: ¿Te gusta…?, not ¿Tú gustas…?" : ggPronWhy(W.q, W.qp) }], focus);
+    return it;
+  }
+  const neg = Math.random() < 0.35, L = neg ? "No," : "Sí,", n = neg ? "no " : "", right = W.you ? `${L} ${n}${W.ap} gusta ${act}.` : `${L} ${W.a} ${n}${W.ap} gusta ${act}.`;
+  Object.assign(it, POL(neg)); it.lead = "Pick the right answer"; it.es = q; it.en = qen; it.full = right; it.mq = qen; if (W.you) it.tested.push("gg-switch");
+  it.alts = W.you ? [`${L} ${W.a} ${n}${W.ap} gusta ${act}.`] : [`${L} ${n}${W.ap} gusta ${act}.`];
+  it.explain = `${GV_RULE}${W.you ? " " + GQ_SWITCH : ""}`;
+  const pre = W.you ? `${L} ${n}${W.ap}` : `${L} ${W.a} ${n}${W.ap}`, yi = W.ap === "me" ? 0 : W.ap === "nos" ? 3 : W.s3 ? 2 : 4;
+  const cc = [{ text: `${pre} gusta ${V.f[yi]} ${c[0]}.`, tag: "gq-verb", msg: `After gusta the verb stays as it is: ${inf}, not ${V.f[yi]}.` },
+    { text: `${pre} gusta ${gvIng(inf)} ${c[0]}.`, tag: "gq-verb", msg: `Spanish uses the infinitive, not -ando / -iendo: gusta ${inf}.` }];
+  if (W.you) cc.push({ text: `${L} ${n}${W.qp} gusta ${act}.`, tag: "gg-switch", msg: `The question asks about ${W.en} (${W.qp}). You answer with ${W.ap}.` });
+  else cc.push({ text: `${pre} gustan ${act}.`, tag: "gq-verb", msg: "An action always takes gusta." });
+  it.options = tapOpts(right, cc, focus);
+  return it;
+}
 function makeGG(focus) {
   const sel = state.settings.ggset || "yn", lv = levelOf("gg");
-  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["yn", "yn", "que", "que", "who", "who", "ask", "answer", "qword"]) : sel;
+  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["yn", "yn", "verbs", "verbs", "que", "que", "who", "who", "ask", "answer", "qword"]) : sel;
   if (focus && GG_SET_OF[focus] && (sel === "mix" || GG_SET_OF[focus] === set)) set = GG_SET_OF[focus]; else focus = null;
+  if (set === "verbs") return ggVerbs(focus, lv);
   return set === "yn" ? gqYesNo(focus, lv) : set === "que" ? gqQue(focus, lv) : set === "who" ? gqWho(focus, lv) : set === "ask" ? ggAsk(focus, lv) : set === "answer" ? ggAnswer(focus, lv) : ggQword(focus, lv);
 }
 /* ----- reflexive verbs (me levanto, te duchas…) ----- */
@@ -3594,6 +3651,10 @@ function renderGGPanel() {
   const sel = state.settings.ggset || "yn"; segButtons("#ggsets", GG_TABS, sel, "ggset");
   const box = $("#ggcheat"); box.replaceChildren();
   const b = t => el("b", { class: "es-i" }, t), g1 = el("b", { class: "vb" }, "gusta"), g2 = () => el("b", { class: "pr" }, "gustan");
+  if (sel === "verbs") return box.append(el("h2", {}, "Me gusta + verb"),
+    el("div", { class: "cheat-grid" }, GV_P.filter((p, k) => k !== 3).map(([a, p]) => el("div", {}, `(${a}) `, b(`${p} gusta bailar`)))),
+    el("p", {}, GV_RULE), el("p", {}, b("¿Te gusta nadar?"), " → ", b("Sí, me gusta nadar."), " / ", b("No, no me gusta nadar."), " ", GQ_SWITCH),
+    el("p", {}, b("¿A tu hermano le gusta cocinar?"), " → ", b("Sí, a mi hermano le gusta cocinar.")));
   if (sel === "yn") return box.append(el("h2", {}, "Do you like…? ¿Te gusta…?"),
     el("p", {}, "Ask a friend: ", b("¿Te gusta el fútbol?"), " ", b("¿Te gustan los perros?"), " gusta for one thing or an action, ", g2(), " for more than one."),
     el("p", {}, "Ask about someone else: ", b("¿A tu hermano le gusta bailar?"), " ", b("¿A ustedes les gustan los gatos?")),
@@ -4794,7 +4855,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-04-nu2";
+const BUILD = "2026-12-04-gv1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
