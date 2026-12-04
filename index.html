@@ -271,7 +271,7 @@ body::before{content:"";display:block;height:14px;margin:0 calc(-1 * max(16px,en
 .tab[aria-selected="true"]{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--t) 40%,transparent)}
 #tab-qw{--t:var(--c2);--ts:var(--c2s)} #tab-verbs{--t:var(--c5);--ts:var(--c5s)} #tab-se{--t:var(--c6);--ts:var(--c6s)}
 #tab-built{--t:var(--c1);--ts:var(--c1s)} #tab-nouns{--t:var(--c4);--ts:var(--c4s)} #tab-time{--t:var(--c7);--ts:var(--c7s)}
-#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-rf{--t:var(--c2);--ts:var(--c2s)} #tab-body{--t:var(--c7);--ts:var(--c7s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
+#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-rf{--t:var(--c2);--ts:var(--c2s)} #tab-nu{--t:var(--c6);--ts:var(--c6s)} #tab-body{--t:var(--c7);--ts:var(--c7s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
 #tab-time[aria-selected="true"],#tab-nouns[aria-selected="true"],#tab-gr[aria-selected="true"],#tab-body[aria-selected="true"]{color:#fff}
 
 /* Countries: world map, shapes, pop-quiz timer */
@@ -433,7 +433,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
       <div class="brand"><h1>Spanish <span class="me">Practice</span></h1></div>
       <div class="topacts"><span id="who" class="row" style="gap:6px"></span><button class="btn" type="button" id="pop10">🎲 <span class="lng">10 random nouns</span><span class="sht">10 nouns</span></button></div><button class="gear" type="button" id="gear" aria-expanded="false" aria-controls="setpanel" title="Settings">⚙️ <span class="lng">Settings</span></button>
     </div>
-    <p class="intro">Spanish practice that explains every mistake and brings back what you find hard. Mix any topics with ⭐ Build a quiz, or pick one: question words, verbs (gustar is in there too, or pick Conjugations only), reflexive verbs, ser vs estar, nouns, the time, sports and hobbies, greetings or countries (with a world map). Right-click any verb (or press and hold on a phone) to see all its forms.</p>
+    <p class="intro">Spanish practice that explains every mistake and brings back what you find hard. Mix any topics with ⭐ Build a quiz, or pick one: question words, verbs (gustar is in there too, or pick Conjugations only), reflexive verbs, numbers (first, second, third…), ser vs estar, nouns, the time, sports and hobbies, greetings or countries (with a world map). Right-click any verb (or press and hold on a phone) to see all its forms.</p>
     <div class="setpanel" id="setpanel" hidden>
       <div class="sprow"><span class="lbl">Sound</span><button class="chip" type="button" id="mute" aria-pressed="true" title="Mute or unmute all sound">🔊 Sound</button>
         <input type="range" id="vol" min="0" max="1" step="0.05" aria-label="Volume" style="width:120px"></div>
@@ -459,6 +459,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button class="tab" role="tab" id="tab-nouns" aria-selected="false">Nouns</button>
     <button class="tab" role="tab" id="tab-body" aria-selected="false">Body & face</button>
     <button class="tab" role="tab" id="tab-time" aria-selected="false">Time</button>
+    <button class="tab" role="tab" id="tab-nu" aria-selected="false">Numbers</button>
     <button class="tab" role="tab" id="tab-sh" aria-selected="false">Sports & hobbies</button>
     <button class="tab" role="tab" id="tab-gg" aria-selected="false">gustar questions</button>
     <button class="tab" role="tab" id="tab-gr" aria-selected="false">Greetings</button>
@@ -580,6 +581,12 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
         <div class="row"><span class="lbl">Practise</span><div class="seg" id="ggsets"></div></div>
         <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
         <div class="cheat" id="ggcheat"></div>
+      </section>
+
+      <section id="panel-nu" class="controls" hidden>
+        <div class="row"><span class="lbl">Practise</span><div class="seg" id="nusets"></div></div>
+        <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
+        <div class="cheat" id="nucheat"></div>
       </section>
 
       <section id="panel-rf" class="controls" hidden>
@@ -1342,9 +1349,11 @@ const XT_AB = { "ab-vowel": "The vowels: a, e, i, o, u", "ab-name": "Letter name
 const XT_RF = { "rf-words": "Daily routine words (me levanto, me ducho…)", "rf-pron": "me / te / se / nos to match the person", "rf-missing": "Don't leave out me / te / se",
   "rf-form": "The verb ending after me / te / se (me levanto, te levantas)", "rf-ask": "Asking with te: ¿A qué hora te levantas?", "rf-switch": "Answering: te → me (¿Te duchas? → Me ducho)",
   "rf-gustar": "me gusta levantarme (-se changes to -me / -te after gusta)" };
+const XT_NU = { "nu-ord": "Order words: primero, segundo, tercero…", "nu-ordgen": "primer / primera, tercer / tercera (with el or la)", "nu-num": "Numbers 0 to 15",
+  "nu-teen": "16 to 29 (dieciséis, veintiuno…)", "nu-tens": "Tens: treinta y uno, cuarenta…", "nu-next": "What comes next?" };
 const XTOPIC = {};
-for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB], ["rf", XT_RF]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
-Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB, XT_RF);
+for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB], ["rf", XT_RF], ["nu", XT_NU]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
+Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB, XT_RF, XT_NU);
 
 function tapOpts(correct, cands, focus, n = 3) {
   const seen = new Set([correct]), out = [];
@@ -2651,6 +2660,98 @@ function rfFun(kind, base) {
   return { ...base, type: "choice", stat: "games: listen and answer", lead: "Listen to the question, then tap the best answer", es: w[0], en: "", full: w[0], mq: w[1], listen: true,
     explain: `${w[0]} → ${w[1]}`, options: tapOpts(w[1], ps.slice(1).map(o => ({ text: o[1], tag: "other", msg: `You heard ${w[0]} That answer goes with ${o[0]}` })), null) };
 }
+/* ----- numbers: order words (primero, segundo…) and counting ----- */
+// [masculine, feminine, english, short form before a boy word, emoji]
+const ORD = [["primero", "primera", "first", "primer", "🥇"], ["segundo", "segunda", "second", null, "🥈"], ["tercero", "tercera", "third", "tercer", "🥉"], ["cuarto", "cuarta", "fourth", null, "4️⃣"],
+  ["quinto", "quinta", "fifth", null, "5️⃣"], ["sexto", "sexta", "sixth", null, "6️⃣"], ["séptimo", "séptima", "seventh", null, "7️⃣"], ["octavo", "octava", "eighth", null, "8️⃣"], ["noveno", "novena", "ninth", null, "9️⃣"], ["décimo", "décima", "tenth", null, "🔟"]];
+const ORD_DIG = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th"];
+// [noun, english, girl word?]
+const ORD_NOUNS = [["piso", "floor", 0], ["día", "day", 0], ["libro", "book", 0], ["lugar", "place", 0], ["año", "year", 0], ["calle", "street", 1], ["vez", "time (turn)", 1], ["clase", "class", 1], ["semana", "week", 1], ["casa", "house", 1]];
+const NU_TABS = [["order", "First, second, third…"], ["count", "Counting 0–100"], ["next", "What comes next?"], ["mix", "Mix"]];
+const NU_SET_OF = { "nu-ord": "order", "nu-ordgen": "order", "nu-num": "count", "nu-teen": "count", "nu-tens": "count", "nu-next": "next" };
+const NU_RULE_SHORT = "primero and tercero drop the -o right before a boy word: el primer día, el tercer piso. With a girl word: la primera casa, la tercera calle.";
+const NU_EN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const numEn = n => n < 20 ? NU_EN[n] : n === 100 ? "a hundred" : ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"][Math.floor(n / 10) - 2] + (n % 10 ? "-" + NU_EN[n % 10] : "");
+const TENS = ["", "diez", "veinte", "treinta", "cuarenta", "cincuenta", "sesenta", "setenta", "ochenta", "noventa"];
+const numEs = n => n === 0 ? "cero" : n === 100 ? "cien" : n < 30 ? UNI[n] : TENS[Math.floor(n / 10)] + (n % 10 ? " y " + UNI[n % 10] : "");
+for (const o of ORD) { GLOSS[o[0]] = GLOSS[o[0]] || o[2]; GLOSS[o[1]] = GLOSS[o[1]] || o[2] + " (girl word)"; if (o[3]) GLOSS[o[3]] = GLOSS[o[3]] || o[2] + " (before a boy word)"; }
+for (const [k, v] of Object.entries({ cero: "zero", sesenta: "sixty", setenta: "seventy", ochenta: "eighty", noventa: "ninety", cien: "a hundred", piso: "floor", lugar: "place", calle: "street", vez: "time (turn)", "año": "year", semana: "week" })) GLOSS[k] = GLOSS[k] || v;
+function nuOrder(focus, lv) {
+  const top = lv ? 10 : 5, k = pickFresh([...Array(top).keys()], "nuo", Math.min(4, top - 1)), O = ORD[k], others = shuffle(ORD.slice(0, Math.max(top, 5)).filter(o => o !== O)).slice(0, 3);
+  const it = { kind: "tap", type: "choice", topic: "nu", stat: "numbers: first, second, third", focus: focus || null, noBuild: true };
+  let kind = pick(lv ? ["en2es", "es2en", "dig", "noun", "noun", "noun"] : ["en2es", "en2es", "es2en", "dig", "noun"]);
+  if (focus === "nu-ordgen") kind = "noun"; else if (focus === "nu-ord" && kind === "noun") kind = "en2es";
+  if (kind === "noun") {
+    const N = pickFresh(lv ? ORD_NOUNS : ORD_NOUNS.filter(n => ["piso", "día", "calle", "casa"].includes(n[0])), "nun", 2), girl = N[2], art = girl ? "la" : "el";
+    const right = girl ? O[1] : (O[3] || O[0]), full = `${art} ${right} ${N[0]}`;
+    it.lead = "Pick the missing word"; it.es = `${art} ___ ${N[0]}`; it.en = `the ${O[2]} ${N[1]}`; it.full = full; it.mq = it.en; it.tested = ["nu-ordgen"];
+    it.explain = `${N[0]} is a ${girl ? "girl" : "boy"} word (${art} ${N[0]}), so ${right}. ${NU_RULE_SHORT}`;
+    const c = [{ text: girl ? (O[3] || O[0]) : O[1], tag: "nu-ordgen", msg: `${N[0]} is a ${girl ? "girl word (la), so it ends in -a" : "boy word (el), so it ends in -o"}: ${full}.` }];
+    if (O[3] && !girl) c.push({ text: O[0], tag: "nu-ordgen", msg: `Right before a boy word, ${O[0]} drops the -o: ${O[3]}. ${full}.` });
+    c.push({ text: girl ? others[0][1] : (others[0][3] || others[0][0]), tag: "nu-ord", msg: `That means ${others[0][2]}. ${O[2]} is ${O[0]}.` });
+    if (c.length < 3) c.push({ text: girl ? others[1][1] : (others[1][3] || others[1][0]), tag: "nu-ord", msg: `That means ${others[1][2]}. ${O[2]} is ${O[0]}.` });
+    it.options = tapOpts(right, c, focus);
+    return it;
+  }
+  it.tested = ["nu-ord"]; it.mq = O[2]; it.explain = `${O[0]} = ${O[2]} (${ORD_DIG[k]}). ${ORD.slice(0, top).map(o => o[0]).join(", ")}.`;
+  if (kind === "es2en") { it.lead = "What does this mean?"; it.es = O[0]; it.en = ""; it.full = O[0]; it.noGloss = true; it.sayFirst = true;
+    it.options = tapOpts(O[2], others.map(o => ({ text: o[2], tag: "nu-ord", msg: `"${o[2]}" is ${o[0]}. ${O[0]} means ${O[2]}.` })), focus); }
+  else { it.lead = "How do you say this in Spanish?"; it.es = kind === "dig" ? `${O[4]} ${ORD_DIG[k]}` : O[2]; it.esLang = "en"; it.en = ""; it.full = O[0];
+    const c = others.map(o => ({ text: o[0], tag: "nu-ord", msg: `${o[0]} means ${o[2]}. ${O[2]} is ${O[0]}.` }));
+    if (k < 10) c.push({ text: numEs(k + 1), tag: "nu-ord", msg: `${numEs(k + 1)} is the number ${k + 1}. For ${O[2]} (the order) say ${O[0]}.` });
+    it.options = tapOpts(O[0], c, focus); }
+  return it;
+}
+function nuRange(lv) { return lv === 0 ? [0, 20] : lv === 1 ? [0, 50] : [0, 100]; }
+function nuCount(focus, lv) {
+  const [a, b] = nuRange(lv), pool = [...Array(b - a + 1).keys()].map(x => x + a), n = pickFresh(focus === "nu-teen" ? pool.filter(x => x > 10 && x < 20) : focus === "nu-tens" ? pool.filter(x => x >= 20) : pool, "nuc", 12);
+  const w = numEs(n), tag = n > 10 && n < 20 ? "nu-teen" : n >= 20 ? "nu-tens" : "nu-num";
+  const it = { kind: "tap", type: "choice", topic: "nu", stat: "numbers: counting", focus: focus || null, tested: [tag], noBuild: true, full: w, mq: String(n),
+    explain: n > 15 && n < 30 ? `${n} = ${w}. 16 to 29 are one word: dieciséis, diecisiete… veintiuno, veintidós…` : n > 30 && n % 10 ? `${n} = ${w}. From 31 it's tens + y + units: treinta y uno, cuarenta y dos.` : `${n} = ${w}.` };
+  const near = shuffle([n + 1, n - 1, n + 10, n - 10, (n % 10) * 10 + Math.floor(n / 10), n + 2].filter(x => x >= 0 && x <= 100 && x !== n)).filter((x, i, A) => A.indexOf(x) === i).slice(0, 3);
+  if (Math.random() < 0.5) { it.lead = "What number is this?"; it.es = w; it.en = ""; it.noGloss = true; it.sayFirst = true;
+    it.options = tapOpts(String(n), near.map(x => ({ text: String(x), tag, msg: `${x} is ${numEs(x)}. ${w} is ${n}.` })), focus); }
+  else { it.lead = "Say it in Spanish"; it.es = `${n}`; it.esLang = "en"; it.en = `(${numEn(n)})`;
+    const c = near.map(x => ({ text: numEs(x), tag, msg: `${numEs(x)} is ${x}. ${n} is ${w}.` }));
+    if (n > 30 && n % 10) c.push({ text: w.replace(" y ", " "), tag: "nu-tens", msg: `Put y between the tens and the units: ${w}.` });
+    if (n > 15 && n < 20) c.push({ text: `diez y ${UNI[n - 10]}`, tag: "nu-teen", msg: `It's one word: ${w}.` });
+    it.options = tapOpts(w, c, focus); }
+  return it;
+}
+function nuNext(focus, lv) {
+  const it = { kind: "tap", type: "choice", topic: "nu", stat: "numbers: what comes next?", focus: focus || null, tested: ["nu-next"], noBuild: true };
+  if (Math.random() < 0.5) {
+    const top = lv ? 10 : 5, k = pick([...Array(top - 1).keys()]), O = ORD[k], N = ORD[k + 1];
+    it.lead = "What comes next?"; it.es = `${ORD.slice(Math.max(0, k - 1), k + 1).map(o => o[0]).join(", ")}, ___`; it.en = `(${ORD_DIG.slice(Math.max(0, k - 1), k + 1).join(", ")}, …)`; it.full = it.es.replace("___", N[0]); it.mq = N[2];
+    it.explain = `After ${O[0]} (${O[2]}) comes ${N[0]} (${N[2]}).`;
+    it.options = tapOpts(N[0], shuffle(ORD.slice(0, top).filter(o => o !== N && o !== O)).slice(0, 3).map(o => ({ text: o[0], tag: "nu-next", msg: `${o[0]} is ${o[2]}. After ${O[0]} comes ${N[0]}.` })), focus);
+    return it;
+  }
+  const [, b] = nuRange(lv), step = lv && Math.random() < 0.4 ? 10 : 1, n = pick([...Array(Math.floor(b / step) - 2).keys()]) * step, seq = [n, n + step, n + 2 * step];
+  it.lead = "What comes next?"; it.es = `${seq.map(numEs).join(", ")}, ___`; it.en = `(${seq.join(", ")}, …)`; const ans = numEs(n + 3 * step); it.full = it.es.replace("___", ans); it.mq = String(n + 3 * step);
+  it.explain = `${seq.join(", ")}, ${n + 3 * step}: ${ans}.`;
+  it.options = tapOpts(ans, [n + 3 * step + 1, n + 3 * step - 1, n + 4 * step, n + 2 * step].filter(x => x >= 0 && x <= 100 && x !== n + 3 * step).filter((x, i, A) => A.indexOf(x) === i).slice(0, 3)
+    .map(x => ({ text: numEs(x), tag: "nu-next", msg: `${numEs(x)} is ${x}. The next one is ${n + 3 * step}: ${ans}.` })), focus);
+  return it;
+}
+function makeNU(focus, any) {
+  const sel = any ? "mix" : state.settings.nuset || "order", lv = levelOf("nu");
+  let set = sel === "mix" || !NU_TABS.some(t => t[0] === sel) ? pick(["order", "order", "count", "count", "next"]) : sel;
+  if (focus && NU_SET_OF[focus] && (sel === "mix" || NU_SET_OF[focus] === set)) set = NU_SET_OF[focus]; else focus = null;
+  return set === "count" ? nuCount(focus, lv) : set === "next" ? nuNext(focus, lv) : nuOrder(focus, lv);
+}
+function renderNUPanel() {
+  const sel = state.settings.nuset || "order"; segButtons("#nusets", NU_TABS, sel, "nuset");
+  const box = $("#nucheat"); box.replaceChildren(); const b = t => el("b", { class: "es-i" }, t);
+  if (sel === "count") return box.append(el("h2", {}, "Counting · los números"), el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, [...Array(21).keys()].map(n => sayChip(numEs(n), String(n)))),
+    el("p", {}, "16 to 29 are one word: ", b("dieciséis"), ", ", b("veintiuno"), ", ", b("veintidós"), ". From 31: tens + ", b("y"), " + units: ", b("treinta y uno"), ", ", b("cuarenta y cinco"), "."),
+    el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, [30, 40, 50, 60, 70, 80, 90, 100].map(n => sayChip(numEs(n), String(n)))));
+  box.append(el("h2", {}, "First, second, third… · los ordinales"), el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, ORD.map((o, k) => sayChip(o[0], `${o[4]} ${ORD_DIG[k]}`))),
+    el("p", {}, "With a girl word they end in -a: ", b("la primera calle"), ", ", b("la segunda vez"), "."),
+    el("p", {}, b("primero"), " and ", b("tercero"), " drop the -o before a boy word: ", b("el primer día"), ", ", b("el tercer piso"), "."),
+    el("p", { class: "speech-note" }, "After 10th, Spanish usually just uses the number: el piso doce (the 12th floor)."));
+}
+function nuGamePool() { return ORD.map((o, k) => [o[0], `${ORD_DIG[k]} · ${o[2]}`, o[4]]); }
 /* ----- greetings (casual, Latin American, tú) ----- */
 // [spanish, english, picture, tag, level (0 = first words, 1 = a bit more)]
 const GR_WORDS = [
@@ -3292,11 +3393,11 @@ function renderCOPanel() {
 }
 function makeX(focus) {
   if (topic === "mixq") return makeMixQ(focus);
-  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "rf" ? makeRF(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
+  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "rf" ? makeRF(focus) : topic === "nu" ? makeNU(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
 }
 
 /* ----- rendering for these items ----- */
-const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet", rf: "Reflexive verbs" };
+const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet", rf: "Reflexive verbs", nu: "Numbers" };
 function renderTap(box, it) {
   if (it.polText) box.append(el("div", {}, el("span", { class: "pol " + it.pol }, it.polText)));
   box.append(el("p", { class: "en" }, el("b", {}, it.lead), it.en ? " · " + it.en : ""));
@@ -3547,7 +3648,7 @@ function renderGRPanel() {
 }
 function applyXSettings() {
   document.querySelectorAll("#qwmodes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === (state.settings.qw || "mix")));
-  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderRFPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel(); if ($("#tab-body")) markBodyTab();
+  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderRFPanel(); renderNUPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel(); if ($("#tab-body")) markBodyTab();
 }
 
 /* ---------- gustar: build the question from tiles (worksheet style) ---------- */
@@ -3708,7 +3809,7 @@ const FMT_NAMES = [["mix", "Mix"], ["tap", "Tap the answer"], ["type", "Type it"
 const NO_LOWER = new Set([...NAMES.map(n => n.toLowerCase()), "lima", "bogotá"]);
 const LEVEL_NAME = ["⭐ Easy", "⭐⭐ Medium", "⭐⭐⭐ Hard"];
 const DIFF_NAMES = [["auto", "Auto (grows with you)"], ["0", "Easy"], ["1", "Medium"], ["2", "Hard"]];
-const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"], ["panel-rf", "rf"]];
+const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"], ["panel-rf", "rf"], ["panel-nu", "nu"]];
 const DIFF_HELP = { ab: "Easy: short words to spell. Medium and Hard add longer words, names and ll, ñ, rr.", time: "Hard: no digital time, any 5 minutes, and you type the time yourself.", co: "Easy: the most common countries. Medium adds the rest of Latin America and more of Europe. Hard adds the rest." };
 function diffOf(t) { const d = (state.settings.diff || {})[t]; return d == null ? "auto" : d; }
 function renderDiffSegs() {
@@ -3802,19 +3903,20 @@ function renderFmtSegs() {
 }
 
 /* ----- general quiz builder ----- */
-const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["conj", "Verb conjugations only"], ["rf", "Reflexive verbs"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
+const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["conj", "Verb conjugations only"], ["rf", "Reflexive verbs"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["nu", "Numbers & first, second…"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
 const QB_FMTS = [["tap", "Tap the answer"], ["type", "Type it"], ["build", "Build the sentence"]];
 function qbConf() {
   const q = state.settings.qbuild || (state.settings.qbuild = {});
-  if (!Array.isArray(q.topics)) { q.topics = QB_TOPICS.map(t => t[0]).filter(k => k !== "clock" && k !== "conj"); q.rf = 1; }
-  if (!q.rf) { q.rf = 1; if (QB_TOPICS.every(([k]) => k === "rf" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("rf")) q.topics.push("rf"); }
+  if (!Array.isArray(q.topics)) { q.topics = QB_TOPICS.map(t => t[0]).filter(k => k !== "clock" && k !== "conj"); q.rf = 1; q.nu = 1; }
+  if (!q.rf) { q.rf = 1; if (QB_TOPICS.every(([k]) => k === "rf" || k === "nu" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("rf")) q.topics.push("rf"); }
+  if (!q.nu) { q.nu = 1; if (QB_TOPICS.every(([k]) => k === "nu" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("nu")) q.topics.push("nu"); }
   if (!Array.isArray(q.verbs)) q.verbs = [];
-  if (!q.gg) { q.gg = 1; if (QB_TOPICS.every(([k]) => k === "gg" || k === "sh" || k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("gg")) q.topics.push("gg"); }
-  if (!q.hb) { q.hb = 1; if (QB_TOPICS.every(([k]) => k === "sh" || k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("sh")) q.topics.push("sh"); }
-  if (!q.sp) { q.sp = 1; if (QB_TOPICS.every(([k]) => k === "sports" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("sports")) q.topics.push("sports"); }
-  if (!q.co) { q.co = 1; if (QB_TOPICS.every(([k]) => k === "co" || k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("co")) q.topics.push("co"); }
-  if (!q.ab) { q.ab = 1; if (QB_TOPICS.every(([k]) => k === "ab" || k === "co" || k === "gr" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("ab")) q.topics.push("ab"); }
-  if (!q.gr) { q.gr = 1; if (QB_TOPICS.every(([k]) => k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || q.topics.includes(k)) && !q.topics.includes("gr")) q.topics.push("gr"); }
+  if (!q.gg) { q.gg = 1; if (QB_TOPICS.every(([k]) => k === "gg" || k === "sh" || k === "sports" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("gg")) q.topics.push("gg"); }
+  if (!q.hb) { q.hb = 1; if (QB_TOPICS.every(([k]) => k === "sh" || k === "sports" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("sh")) q.topics.push("sh"); }
+  if (!q.sp) { q.sp = 1; if (QB_TOPICS.every(([k]) => k === "sports" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("sports")) q.topics.push("sports"); }
+  if (!q.co) { q.co = 1; if (QB_TOPICS.every(([k]) => k === "co" || k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("co")) q.topics.push("co"); }
+  if (!q.ab) { q.ab = 1; if (QB_TOPICS.every(([k]) => k === "ab" || k === "co" || k === "gr" || k === "clock" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("ab")) q.topics.push("ab"); }
+  if (!q.gr) { q.gr = 1; if (QB_TOPICS.every(([k]) => k === "gr" || k === "ab" || k === "clock" || k === "conj" || k === "rf" || k === "nu" || q.topics.includes(k)) && !q.topics.includes("gr")) q.topics.push("gr"); }
   if (q.topics.includes("gustar")) { q.topics = q.topics.filter(t => t !== "gustar"); if (!q.topics.includes("verbs")) { q.topics.push("verbs"); q.verbs = ["gustar"]; } else if (q.verbs.length && !q.verbs.includes("gustar")) q.verbs.push("gustar"); }
   if (!Array.isArray(q.fmts) || !q.fmts.length) q.fmts = QB_FMTS.map(f => f[0]);
   return q;
@@ -3837,6 +3939,7 @@ function makeMixQ(focus) {
   else if (t === "co") it = makeCO(f, true);
   else if (t === "ab") it = makeAB(f, true, q.fmts);
   else if (t === "rf") it = makeRF(f, true);
+  else if (t === "nu") it = makeNU(f, true);
   else if (t === "verbs" || t === "conj") { const keep = state.settings.verb2; state.settings.verb2 = q.verbs; try { it = makeVerb(f, t === "conj" ? "conj" : "sent"); } finally { state.settings.verb2 = keep; } }
   else if (t === "time") it = makeTime(f);
   else if (t === "clock") return makeClockHard(focus && /^time-/.test(focus) ? focus : null);
@@ -3944,6 +4047,7 @@ function funPool(t, depth = 0, conjOnly = false) {
     case "sports": return N(SP_ALLW);
     case "conj": return funPool("verbs", depth, true);
     case "rf": return RF_WORDS.map(w => [w[0], w[1], w[2]]);
+    case "nu": return (state.settings.nuset === "count" && !depth) ? [...Array(21).keys()].map(n => [numEs(n), String(n), ""]) : nuGamePool();
     case "verbs": {
       // one verb picked: games use its forms (puedo = yo · poder), so nothing else sneaks in
       const all = depth ? (qbConf().verbs || []) : verbSel(), v = all.filter(x => V2[x]);
@@ -4344,6 +4448,7 @@ function practise(tag) {
   if (t === "verbs" && /^(stem|refl)/.test(tag)) state.settings.verb2 = [];
   if (t === "qw") state.settings.qw = "mix";
   if (t === "gr" && GR_SET_OF[tag] && state.settings.grset !== "mix") state.settings.grset = GR_SET_OF[tag];
+  if (t === "nu" && NU_SET_OF[tag] && state.settings.nuset !== "mix") state.settings.nuset = NU_SET_OF[tag];
   if (t === "rf" && RF_SET_OF[tag] && state.settings.rfset !== "mix") state.settings.rfset = RF_SET_OF[tag];
   if (t === "gustar") { const vs = verbSel(); if (vs.length && !vs.includes("gustar")) state.settings.verb2 = [...vs, "gustar"]; }
   const tt = t === "gustar" ? "verbs" : t;
@@ -4379,7 +4484,7 @@ function applySettings() {
 $("#modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.mode = b.dataset.mode; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#levels").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.level = b.dataset.l; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#tenses").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.tenses = b.dataset.t; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
-const TABS = ["built", "mixq", "ab", "qw", "verbs", "rf", "se", "nouns", "time", "sh", "gg", "gr", "co", "custom"];
+const TABS = ["built", "mixq", "ab", "qw", "verbs", "rf", "se", "nouns", "time", "nu", "sh", "gg", "gr", "co", "custom"];
 function selectTab(which, reset = true) {
   if (!TABS.includes(which) || which === "built") which = "mixq";
   for (const t of TABS) { $("#tab-" + t).setAttribute("aria-selected", t === which); $("#panel-" + t).hidden = t !== which; }
@@ -4687,7 +4792,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-04-rf1";
+const BUILD = "2026-12-04-nu1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
