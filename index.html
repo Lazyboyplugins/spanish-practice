@@ -1347,7 +1347,7 @@ const XT_GG = {
   "gq-neg": "Two no's: No, no me gusta…", "gq-que": "¿Qué te gusta hacer? (asking what someone likes)", "gq-inf": "Answering ¿Qué te gusta…? (me gusta nadar)",
   "gq-quien": "¿A quién le gusta…? (who likes…?)", "gq-verb": "gusta + verb: me gusta nadar (not nado / nadando)", "gq-a": "Don't forget a: ¿A quién…? / A mi hermano le…",
   "gn-agree": "Things: gusta (one) or gustan (more than one)", "gn-art": "Keep el / la / los / las: me gusta el café", "gn-sort": "Thing or action? Actions always take gusta",
-  "gn-two": "Two things (el café y el té) take gustan" };
+  "gn-two": "Two things (el café y el té) take gustan", "gh-hard": "Challenge: gustar, encantar, interesar, molestar with every person" };
 const XT_GR = { "gr-hi": "Saying hi (hola)", "gr-how": "How are you? and answers (¿Qué tal? Bien, gracias)", "gr-meet": "Meeting someone (me llamo, mucho gusto, igualmente)",
   "gr-reply": "Picking the right reply (gracias → de nada)", "gr-bye": "Saying bye (chao, hasta luego, nos vemos)", "gr-time": "Buenos días, buenas tardes or buenas noches?" };
 const XT_CO = { "co-eu": "Countries in Europe", "co-na": "USA, Canada and Mexico", "co-ca": "Central America and the Caribbean", "co-sa": "South America",
@@ -2264,9 +2264,9 @@ const GG_CUALES = "¿Cuáles…? is plural (which ones), so it takes gustan: ¿C
 const ggAgree = t => t[2] === "p" ? `In the answer, ${t[0]} is more than one thing, so it is gustan. (The question used gusta because qué is one choice.)` : t[2] === "inf" ? `${cap(t[0])} is an action, and actions always take gusta.` : `${cap(t[0])} is one thing, so it is gusta.`;
 const GG_PRON_FIX = { "a mí": "me", "a ti": "te", "a nosotros": "nos", "a ustedes": "les" };
 const ggPronWhy = (who, p) => `${cap(who)} goes with ${p}. ${PAIRS}.`;
-const GG_TABS = [["yn", "¿Te gusta…?"], ["verbs", "Me gusta + verb"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["nouns", "Me gusta + things"], ["sort", "Thing or verb?"], ["mix", "Mix"]];
+const GG_TABS = [["yn", "¿Te gusta…?"], ["verbs", "Me gusta + verb"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["nouns", "Me gusta + things"], ["sort", "Thing or verb?"], ["hard", "🔥 Challenge"], ["mix", "Mix"]];
 const GG_SET_OF = { "gg-que": "ask", "gg-cuales": "ask", "gg-qpron": "ask", "gg-ans": "answer", "gg-apron": "answer", "gg-switch": "answer", "gg-qword": "qword",
-  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who", "gq-verb": "verbs", "gn-agree": "nouns", "gn-art": "nouns", "gn-sort": "sort", "gn-two": "sort" };
+  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who", "gq-verb": "verbs", "gn-agree": "nouns", "gn-art": "nouns", "gn-sort": "sort", "gn-two": "sort", "gh-hard": "hard" };
 function ggPair(onlyPl) {
   const g = onlyPl ? GG_THINGS[pick([0, 1, 2])].filter(t => t[2] === "p") : pick(GG_THINGS);
   return shuffle(g).slice(0, 2);
@@ -2624,13 +2624,67 @@ function gnSort(focus, lv) {
     lead: "Thing or action? gusta or gustan?", es: gnSay(P, false, "___", es), en: `${pic ? pic + " " : ""}${enS}`, full, mq: enS, explain: `${why} ${GN_RULE}`,
     options: shuffle([{ text: v, correct: true }, { text: v === "gusta" ? "gustan" : "gusta", tag: v === "gustan" && es.includes(" y ") ? "gn-two" : "gn-sort", msg: why }]) };
 }
+// Challenge: gustar, encantar, interesar, molestar · every person, no, questions, two things, typed sentences
+// [a-phrase, pronoun, english subject, english object, he / she?, to be]
+const GH_P = [["a mí", "me", "I", "me", 0, "am"], ["a ti", "te", "you", "you", 0, "are"], ["a mi hermano", "le", "my brother", "my brother", 1, "is"], ["a ella", "le", "she", "her", 1, "is"],
+  ["a mi abuela", "le", "my grandma", "my grandma", 1, "is"], ["a nosotros", "nos", "we", "us", 0, "are"], ["a mis padres", "les", "my parents", "my parents", 0, "are"],
+  ["a ustedes", "les", "you all", "you all", 0, "are"], ["a mis amigos", "les", "my friends", "my friends", 0, "are"], ["a usted", "le", "you (usted)", "you (usted)", 0, "are"],
+  ["a él", "le", "he", "him", 1, "is"], ["a ellos", "les", "they", "them", 0, "are"], ["a ellas", "les", "they (all women)", "them (all women)", 0, "are"], ["a mí", "me", "I", "me", 0, "am"], ["a ti", "te", "you", "you", 0, "are"]];
+const GH_V = { gustar: ["gusta", "gustan"], encantar: ["encanta", "encantan"], interesar: ["interesa", "interesan"], molestar: ["molesta", "molestan"] };
+const GH_RULE = "Verbs like gustar (encantar = love, interesar = be interested in, molestar = bother) all work the same way: a + person, me / te / le / nos / les, then -a for one thing or an action, -an for more than one.";
+function ghEn(vb, P, thing, many, neg, q) {
+  const s3 = P[4], be = P[5];
+  if (vb === "molestar") { const T = cap(thing); return q ? `Does ${thing} bother ${P[3]}?`.replace("Does", many ? "Do" : "Does") : `${T} ${neg ? (many ? "don't bother" : "doesn't bother") : many ? "bother" : "bothers"} ${P[3]}.`; }
+  if (vb === "interesar") return q ? `${cap(be === "am" ? "am" : be)} ${P[2]} interested in ${thing}?` : `${cap(P[2])} ${be}${neg ? (be === "am" ? " not" : "n't") : ""} interested in ${thing}.`;
+  const w = vb === "gustar" ? "like" : "love";
+  if (q) return `${s3 ? "Does" : "Do"} ${P[2]} ${w} ${thing}?`;
+  return `${cap(P[2])} ${neg ? (s3 ? "doesn't " : "don't ") + w : s3 ? w + "s" : w} ${thing}.`;
+}
+function ghHard(focus, lv) {
+  const vb = pick(["gustar", "gustar", "encantar", "encantar", "interesar", "molestar"]), q = Math.random() < 0.3, P = pickFresh(GH_P.filter(x => !q || x[1] !== "me"), "ghp" + q, 4), r = Math.random();
+  let es, en, many, kindT;
+  if (r < 0.25) { const a = pick(GN_ACTS); es = a[0]; en = a[1]; many = false; kindT = "act"; }
+  else if (r < 0.45) { const [a, b] = shuffle(GN_THINGS.filter(t => t[3] === "s")).slice(0, 2); es = `${a[0]} y ${b[0]}`; en = `${a[1]} and ${b[1]}`; many = true; kindT = "two"; }
+  else { const t = pick(GN_THINGS); es = t[0]; en = t[1]; many = t[3] === "p"; kindT = many ? "pl" : "sg"; }
+  const neg = !q && Math.random() < 0.45, [vs, vp] = GH_V[vb], v = many ? vp : vs, ov = many ? vs : vp, p = P[1], n = neg ? "no " : "";
+  const you = p === "me" || p === "te", useA = true;
+  const make = (a, pr, verb, no = n, order) => q ? `¿${cap(a ? a + " " : "")}${a ? pr : cap(pr)} ${verb} ${es}?` : cap(`${a ? a + " " : ""}${order === "late" ? pr + " no" : no + pr} ${verb} ${es}`) + ".";
+  const right = make(P[0], p, v), alt = [];
+  const enS = ghEn(vb, P, en, many, neg, q);
+  const why = kindT === "act" ? `${es} is an action, so ${vs}.` : kindT === "two" ? `Two things (${es}) are more than one, so ${vp}.` : many ? `${cap(es)} is more than one, so ${vp}.` : `${cap(es)} is one thing, so ${vs}.`;
+  const it = { kind: "tap", type: "choice", topic: "gg", stat: "gustar challenge: " + vb, focus: focus || null, tested: ["gh-hard"], full: right, alts: alt, mq: enS, noBuild: false,
+    explain: `${right} ${why} ${P[0]} → ${p}.${neg ? " no goes before " + p + "." : ""} ${GH_RULE}` };
+  const wrongP = { me: "te", te: "me", le: "les", nos: "les", les: "le" }[p];
+  const c = [{ text: make(useA ? P[0] : "", p, ov), tag: "gh-hard", msg: why },
+    { text: make(useA ? P[0] : "", wrongP, v), tag: "gq-pron", msg: `${P[0]} goes with ${p}. ${PAIRS}.` }];
+  if (neg) c.push({ text: make(useA ? P[0] : "", p, v, "", "late"), tag: "gq-neg", msg: `no goes before ${p}: ${n}${p} ${v}.` });
+  if (!you) c.push({ text: make(P[0].replace(/^a /, ""), p, v), tag: "gq-a", msg: `Don't forget a: ${P[0]} ${p}…` });
+  else c.push({ text: q ? `¿${p === "te" ? "Tú" : "Yo"} ${vb.slice(0, -2)}${p === "te" ? "as" : "o"} ${es}?` : cap(`${n}${p === "te" ? "tú" : "yo"} ${vb.slice(0, -2)}${p === "te" ? "as" : "o"} ${es}`) + ".", tag: "gq-pron", msg: `${vb} works backwards like gustar: ${p} ${v}, not ${p === "te" ? "tú" : "yo"} ${vb.slice(0, -2)}${p === "te" ? "as" : "o"}.` });
+  const k = pick(["type", "type", "type", "fix", "chunk"]);
+  if (k === "type") {
+    it.lead = "Say it in Spanish"; it.es = enS; it.esLang = "en"; it.en = ""; it.options = tapOpts(right, c, focus);
+    return state.settings.fmt === "tap" ? it : applyFormat(it, ["type"]);
+  }
+  if (k === "fix") {
+    const w = pick(c);
+    it.lead = "There's a mistake. Pick the correct sentence"; it.es = w.text; it.en = enS; it.noGloss = true;
+    it.options = tapOpts(right, c.filter(x => x !== w), focus);
+    return it;
+  }
+  const chunk = `${n}${p} ${v}`, pre = useA ? (q ? `¿${cap(P[0])} ` : cap(P[0]) + " ") : q ? "¿" : "";
+  it.lead = "Fill the gap (no hints)"; it.es = `${pre}___ ${es}${q ? "?" : "."}`; it.en = ""; it.mq = enS;
+  it.options = tapOpts(chunk, [{ text: `${n}${p} ${ov}`, tag: "gh-hard", msg: why }, { text: `${n}${wrongP} ${v}`, tag: "gq-pron", msg: `${P[0]} goes with ${p}.` },
+    { text: neg ? `${p} no ${v}` : `${p} ${v}s`.replace(/ss$/, "s"), tag: neg ? "gq-neg" : "gh-hard", msg: neg ? `no goes before ${p}.` : `Only ${vs} or ${vp}.` }], focus);
+  return it;
+}
 function makeGG(focus) {
   const sel = state.settings.ggset || "yn", lv = levelOf("gg");
-  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["yn", "yn", "verbs", "verbs", "nouns", "nouns", "sort", "que", "que", "who", "who", "ask", "answer", "qword"]) : sel;
+  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["hard", "hard", "hard", "yn", "verbs", "verbs", "nouns", "sort", "que", "who", "ask", "answer", "qword"]) : sel;
   if (focus && GG_SET_OF[focus] && (sel === "mix" || GG_SET_OF[focus] === set)) set = GG_SET_OF[focus]; else focus = null;
   if (set === "verbs") return ggVerbs(focus, lv);
   if (set === "nouns") return gnNouns(focus, lv);
   if (set === "sort") return gnSort(focus, lv);
+  if (set === "hard") return ghHard(focus, lv);
   return set === "yn" ? gqYesNo(focus, lv) : set === "que" ? gqQue(focus, lv) : set === "who" ? gqWho(focus, lv) : set === "ask" ? ggAsk(focus, lv) : set === "answer" ? ggAnswer(focus, lv) : ggQword(focus, lv);
 }
 /* ----- reflexive verbs (me levanto, te duchas…) ----- */
@@ -3867,6 +3921,7 @@ function renderSHPanel() {
 }
 function renderGGPanel() {
   if (!state.settings.ggq) { state.settings.ggq = 1; state.settings.ggset = "yn"; }
+  if (!state.settings.ggh) { state.settings.ggh = 1; state.settings.ggset = "hard"; }
   const sel = state.settings.ggset || "yn"; segButtons("#ggsets", GG_TABS, sel, "ggset");
   const box = $("#ggcheat"); box.replaceChildren();
   const b = t => el("b", { class: "es-i" }, t), g1 = el("b", { class: "vb" }, "gusta"), g2 = () => el("b", { class: "pr" }, "gustan");
@@ -3878,6 +3933,10 @@ function renderGGPanel() {
     el("p", {}, g1, " for one thing: ", b("Me gusta el café."), " ", g2(), " for more than one: ", b("Me gustan los perros.")),
     el("p", {}, GN_ART), el("p", {}, "Who likes it: ", b("A mi hermana le gustan las fresas."), " ", b("A nosotros nos gusta la playa."), " Not liking it: ", b("No me gusta la lluvia.")),
     el("p", {}, PAIRS));
+  if (sel === "hard") return box.append(el("h2", {}, "🔥 Challenge · gustar and friends"), el("p", {}, GH_RULE),
+    el("div", { class: "cheat-grid" }, el("div", {}, b("encantar"), " = to love"), el("div", {}, b("interesar"), " = to be interested in"), el("div", {}, b("molestar"), " = to bother / annoy")),
+    el("p", {}, "Always the full form: ", b("a mí me"), ", ", b("a ti te"), ", ", b("a él / a ella / a usted le"), ", ", b("a nosotros nos"), ", ", b("a ellos / a ellas / a ustedes les"), "."),
+    el("p", {}, "Mostly typing, every person, no, questions and two things together: ", b("A mis padres no les interesan los videojuegos."), " ", b("¿A tu abuela le encantan el té y el chocolate?")));
   if (sel === "sort") return box.append(el("h2", {}, "Thing or verb? gusta or gustan?"), el("div", { class: "cheat-grid" },
       el("div", {}, "an action: ", b("me gusta nadar")), el("div", {}, "two actions: ", b("me gusta nadar y bailar")),
       el("div", {}, "one thing: ", b("me gusta la pizza")), el("div", {}, "more than one: ", b("me gustan los tacos")), el("div", {}, "two things: ", b("me gustan el café y el té"))),
@@ -4137,7 +4196,7 @@ function renderDiffSegs() {
   }
   for (const x of document.querySelectorAll("#panel-time .fmtseg, #panel-time .diffseg")) x.parentNode.hidden = state.settings.timeset === "clock";
 }
-function levelOf(t) { const d = diffOf(t); if (d !== "auto") return +d; const k = state.skill && state.skill[t]; if (!k || k.n < 8) return 0; return k.v >= 0.85 ? 2 : k.v >= 0.65 ? 1 : 0; }
+function levelOf(t) { const d = diffOf(t); if (d !== "auto") return +d; const k = state.skill && state.skill[t]; if (!k || k.n < 8) return t === "gg" ? 1 : 0; return Math.max(t === "gg" ? 1 : 0, k.v >= 0.85 ? 2 : k.v >= 0.65 ? 1 : 0); }
 function applyFormat(it, fmts) {
   if (!it || it.kind !== "tap" || it.type !== "choice" || !it.options) return it;
   const f = state.settings.fmt || "mix", lv = levelOf(it.topic), W = [[7, 2, 1], [4, 3, 3], [2, 4, 4]][lv];
@@ -5112,7 +5171,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-05-fu1";
+const BUILD = "2026-12-05-fu2";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
