@@ -1,4 +1,4 @@
-# Repaso de español
+# Spanish Practice
 
 Free, beginner-friendly Spanish quizzes for Latin American Spanish. Everything runs in the browser: no accounts, no servers, no API keys.
 
@@ -8,6 +8,14 @@ Free, beginner-friendly Spanish quizzes for Latin American Spanish. Everything r
 **Countries:** a world map where you find the country, "which country is in pink?", name the shape, flags and country names, Soy de… (I'm from…), and a timed pop quiz. The most common countries come first (Spain, Mexico, the USA, the UK, Latin America…), more join as you improve. Map data: [Natural Earth](https://www.naturalearthdata.com/) (public domain) via the world-atlas package; `tools/make-country-map.js` rebuilds `countries-map.js`.
 
 - Each mistake is named and explained, and your weak spots come up more often.
+- No repeats: a question asked in this round or the one before is skipped while there are others to ask.
+- Verbs > **Conjugations only** drills just the forms (yo me levanto, tú te levantas…) for one verb or a mix. Also a topic in Build a quiz.
+- **Reflexive verbs**: daily routine words, me / te / se / nos, the verb forms, ask and answer (¿A qué hora te levantas? → Me levanto a las siete) and gustar + reflexive (¿Te gusta levantarte temprano?).
+- gustar questions > **Me gusta + verb**: every person (me, te, le, nos, les), gusta + infinitive (not nado / nadando), two actions, ask and answer.
+- **Future (will)**: hablaré / comeré endings, irregulars (tendré, haré, podré…), say it and what does it mean, now or later? (time words), voy a + verb, and ask and answer (¿Qué harás mañana? → Mañana jugaré al fútbol). The verb pop-up shows future forms too.
+- gustar questions > **Me gusta + things** (pictures, gusta / gustan, keep el / la) and **Thing or verb?** (me gusta nadar, me gustan los perros, me gustan el café y el té).
+- **Numbers**: first, second, third… (primero, primer / primera, tercer), counting 0–100, and what comes next.
+- Picking only "Type it" (or Build) in Build a quiz or a tab's Format means only typed (or built) questions, with no tap games.
 - Difficulty goes up as you improve (tap → type → build), or pick Easy, Medium or Hard for each section. Hard time hides the digital clock and has you type the time. Time > **Clock only (hard)** shows just a clock face at any minute (like 3:47), with no hints, and you type the time (y, menos and para forms all count).
 - Tap any Spanish word to see its meaning and hear it (uses your browser's own voice).
 - "Who's practising?" keeps separate progress for each person on the same device.
