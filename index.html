@@ -1329,7 +1329,8 @@ const XT_SE = {
   "se-person": "ser / estar forms (soy, estoy…)" };
 const XT_NOUNS = { "vocab-face": "Face words", "vocab-body": "Body parts", "vocab-people": "People words", "vocab-animals": "Animal words", "vocab-kitchen": "Kitchen words",
   "vocab-bedroom": "Bedroom words", "vocab-things": "Everyday things", "vocab-food": "Food and drink", "vocab-clothes": "Clothes", "vocab-house": "House words",
-  "vocab-bathroom": "Bathroom words", "vocab-town": "Places in town", "vocab-transport": "Transport", "vocab-nature": "Nature and weather", "vocab-sports": "Sports words", "vocab-gender": "el or la (word gender)" };
+  "vocab-bathroom": "Bathroom words", "vocab-town": "Places in town", "vocab-transport": "Transport", "vocab-nature": "Nature and weather", "vocab-sports": "Sports words", "vocab-gender": "el or la (word gender)",
+  "bp-plural": "Body words: making them plural (el ojo → los ojos)", "bp-sing": "Body words: back to one (los pies → el pie)", "bp-art": "el / la / los / las with body words", "bp-count": "un / una + one, dos + more than one" };
 const XT_WORDS = {
   "days": "Days of the week", "months": "Months of the year",
   "days-order": "Before and after (days)", "months-order": "Before and after (months)", "lowercase": "No capitals for days and months",
@@ -1762,7 +1763,7 @@ const MONTHS = [["enero", "January"], ["febrero", "February"], ["marzo", "March"
 const HOURS = ["", "una", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"];
 const WORDSET_NAME = { face: "the face", body: "the body", people: "people", animals: "animals", food: "food and drink", clothes: "clothes", house: "the house", bathroom: "the bathroom", town: "around town", transport: "transport", nature: "nature and weather", sports: "sports", kitchen: "kitchen", bedroom: "bedroom", things: "everyday things", days: "days of the week", months: "months", time: "telling the time" };
 const NSUB = {
-  body: [["general", "Main parts"], ["head", "Head & face"], ["arm", "Arm & hand"], ["leg", "Leg & foot"], ["torso", "Chest & back"], ["inside", "Inside the body"], ["all", "Everything"]],
+  body: [["general", "Main parts"], ["head", "Head & face"], ["arm", "Arm & hand"], ["leg", "Leg & foot"], ["torso", "Chest & back"], ["inside", "Inside the body"], ["plural", "One or more? (el ojo / los ojos)"], ["all", "Everything"]],
   animals: [["general", "Main animals"], ["pets", "Pets"], ["farm", "Farm"], ["wild", "Wild"], ["birds", "Birds"], ["sea", "Sea"], ["bugs", "Bugs"], ["all", "All animals"]],
   sports: [["general", "Sports"], ["gear", "Kit & equipment"], ["places", "Places & people"], ["all", "Everything"]] };
 const NSUBLIST = {
@@ -2034,8 +2035,57 @@ function makeSeq(set, focus) {
   return it;
 }
 const WORDSET_OF = t => /^vocab-/.test(t) && t !== "vocab-gender" ? t.slice(6) : ({ days: "days", "days-order": "days", months: "months", "months-order": "months" })[t] || (/^time-/.test(t) ? "time" : null);
+// body parts: one or more? el ojo / los ojos · [one, more than one, english one, english more, picture]
+const BP = [["el ojo", "los ojos", "eye", "eyes", "👁️", 2], ["la oreja", "las orejas", "ear", "ears", "👂", 2], ["la nariz", "las narices", "nose", "noses", "👃", 0], ["la boca", "las bocas", "mouth", "mouths", "👄", 0],
+  ["el diente", "los dientes", "tooth", "teeth", "🦷", "muchos"], ["el labio", "los labios", "lip", "lips", "👄", 2], ["la ceja", "las cejas", "eyebrow", "eyebrows", "", 2], ["la mejilla", "las mejillas", "cheek", "cheeks", "", 2],
+  ["la cabeza", "las cabezas", "head", "heads", "🙂", 0], ["el cuello", "los cuellos", "neck", "necks", "", 0], ["el hombro", "los hombros", "shoulder", "shoulders", "", 2], ["el brazo", "los brazos", "arm", "arms", "💪", 2],
+  ["el codo", "los codos", "elbow", "elbows", "", 2], ["la muñeca", "las muñecas", "wrist", "wrists", "", 2], ["la mano", "las manos", "hand", "hands", "✋", 2], ["el dedo", "los dedos", "finger", "fingers", "☝️", 10],
+  ["el pulgar", "los pulgares", "thumb", "thumbs", "👍", 2], ["la uña", "las uñas", "nail", "nails", "💅", 10], ["la pierna", "las piernas", "leg", "legs", "🦵", 2], ["la rodilla", "las rodillas", "knee", "knees", "", 2],
+  ["el pie", "los pies", "foot", "feet", "🦶", 2], ["el talón", "los talones", "heel", "heels", "", 2], ["el tobillo", "los tobillos", "ankle", "ankles", "", 2], ["el corazón", "los corazones", "heart", "hearts", "❤️", 0],
+  ["el hueso", "los huesos", "bone", "bones", "🦴", "muchos"], ["el pulmón", "los pulmones", "lung", "lungs", "🫁", 2]];
+NSUBLIST.body.plural = BP.map(w => [w[1], w[3], w[4]]);
+const BP_RULE = "More than one: el → los, la → las. Ending in a vowel (o, a, e), add -s: el ojo → los ojos. Ending in another letter, add -es: el pulgar → los pulgares, el corazón → los corazones (the accent goes). z changes to c: la nariz → las narices.";
+const BP_NUM = { 2: ["dos", "two"], 10: ["diez", "ten"], muchos: ["muchos", "lots of"] };
+const bpWord = w => w.replace(/^(el|la|los|las) /, "");
+// wrong plurals a learner might make
+function bpWrongPl(w) {
+  const s = bpWord(w[0]), p = bpWord(w[1]), art = w[0].startsWith("el ") ? "los" : "las", wa = art === "los" ? "las" : "los", out = [];
+  out.push({ text: `${wa} ${p}`, tag: "bp-art", msg: `${w[0].split(" ")[0]} becomes ${art}: ${w[1]}.` });
+  out.push({ text: `${art} ${s}`, tag: "bp-plural", msg: `Add the ending for more than one: ${w[1]}. ${BP_RULE}` });
+  out.push({ text: `${w[0].split(" ")[0]} ${p}`, tag: "bp-art", msg: `el / la change too: ${w[1]}.` });
+  if (/[^aeiouáéíóú]$/.test(s)) out.push({ text: `${art} ${s}s`, tag: "bp-plural", msg: `${s} ends in ${s.slice(-1)}, so add -es: ${w[1]}. ${BP_RULE}` });
+  return out;
+}
+function bpPlural(focus) {
+  const w = pickFresh(BP, "bpw", 8), pic = w[4], kind = pick(["pl", "pl", "sg", "count", "count", "art"]);
+  const it = { kind: "tap", type: "choice", topic: "nouns", stat: "body: one or more?", focus: null, noBuild: true, explain: `${w[0]} (${w[2]}) → ${w[1]} (${w[3]}). ${BP_RULE}` };
+  if (kind === "pl") {
+    it.lead = "More than one: make it plural"; it.es = `${w[0]} → ___`; it.en = `${pic ? pic + " " : ""}${w[2]} → ${w[3]}`; it.full = w[1]; it.mq = w[3]; it.tested = ["bp-plural"];
+    it.options = tapOpts(w[1], bpWrongPl(w), focus);
+  } else if (kind === "sg") {
+    const art = w[0].split(" ")[0], wa = art === "el" ? "la" : "el";
+    it.lead = "Just one: make it singular"; it.es = `${w[1]} → ___`; it.en = `${pic ? pic + " " : ""}${w[3]} → ${w[2]}`; it.full = w[0]; it.mq = w[2]; it.tested = ["bp-sing"];
+    it.options = tapOpts(w[0], [{ text: `${wa} ${bpWord(w[0])}`, tag: "bp-art", msg: `It is ${w[0]} (${art === "el" ? "a boy word" : "a girl word"}).` },
+      { text: `${art} ${bpWord(w[1])}`, tag: "bp-sing", msg: `Drop the plural ending too: ${w[0]}.` }, { text: `${w[1].split(" ")[0]} ${bpWord(w[0])}`, tag: "bp-art", msg: `${w[1].split(" ")[0]} is for more than one. One: ${w[0]}.` }], focus);
+  } else if (kind === "count") {
+    const one = !w[5] || Math.random() < 0.35, [nEs, nEn] = BP_NUM[w[5]] || ["dos", "two"], un = w[0].startsWith("el ") ? "un" : "una", word = one ? bpWord(w[0]) : bpWord(w[1]);
+    const lead = one ? `Tengo ${un} ___.` : `Tengo ${nEs} ___.`, en = one ? `I have one ${w[2]}.` : `I have ${nEn} ${w[3]}.`;
+    it.lead = "One or more? Pick the word"; it.es = lead; it.en = `${pic ? pic + " " : ""}${en}`; it.full = lead.replace("___", word); it.mq = en; it.tested = ["bp-count"];
+    it.explain = `${one ? un + " = one, so " + bpWord(w[0]) : nEs + " is more than one, so " + bpWord(w[1])}. ${BP_RULE}`;
+    const c = [{ text: one ? bpWord(w[1]) : bpWord(w[0]), tag: "bp-count", msg: one ? `${un} means one: ${un} ${bpWord(w[0])}.` : `${nEs} is more than one: ${nEs} ${bpWord(w[1])}.` }];
+    for (const x of bpWrongPl(w)) if (!/ /.test(x.text.replace(/^(el|la|los|las) /, "")) && x.tag === "bp-plural") c.push({ text: bpWord(x.text), tag: "bp-plural", msg: x.msg });
+    it.options = tapOpts(word, c, focus);
+  } else {
+    const many = Math.random() < 0.55, word = many ? bpWord(w[1]) : bpWord(w[0]), art = (many ? w[1] : w[0]).split(" ")[0];
+    it.lead = "el, la, los or las?"; it.es = `___ ${word}`; it.en = `${pic ? pic + " " : ""}the ${many ? w[3] : w[2]}`; it.full = `${art} ${word}`; it.mq = it.en; it.tested = ["bp-art"];
+    it.explain = `${w[0]} → ${w[1]}. el / la for one, los / las for more than one.${bpWord(w[0]) === "mano" ? " la mano is a girl word even though it ends in -o." : ""}`;
+    it.options = shuffle(["el", "la", "los", "las"].map(a => a === art ? { text: a, correct: true } : { text: a, tag: "bp-art", msg: `${cap(word)} is ${many ? "more than one" : "just one"}, and it's ${w[0].startsWith("el ") ? "a boy word (el / los)" : "a girl word (la / las)"}: ${art} ${word}.` }));
+  }
+  return it;
+}
 function makeNouns(focus) {
   const sel = state.settings.nouns || "face";
+  if (sel === "body" && subOf("body") === "plural") return bpPlural(focus);
   let set = sel === "mix" || !NOUNSETS[sel] ? pick(Object.keys(NOUNSETS)) : sel;
   const fs = focus && WORDSET_OF(focus);
   if (fs && sel === "mix" && NOUNSETS[fs]) set = fs;
@@ -3848,6 +3898,7 @@ function renderNounsPanel() {
       box.append(el("p", {}, "Start with the main words, then pick a group to get more specific. The quiz below uses the group you pick."),
         el("div", { class: "wchips subchips" }, NSUB[sel].map(([k, n]) => el("button", { class: "chip", type: "button", "aria-pressed": String(sub === k), onclick: () => setSub(k) }, n))));
     }
+    if (sub === "plural") box.append(el("p", {}, BP_RULE), el("div", { class: "wchips" }, BP.slice(0, 12).map(w => sayChip(`${w[0]}, ${w[1]}`, `${w[2]} / ${w[3]}`))));
     if (sel === "body" && sub === "general") {
       const label = el("div", { class: "es", style: "font-size:22px;min-height:1.4em;text-align:center" }, "Tap a part of the body");
       const more = el("div", { class: "actions", style: "justify-content:center" });
@@ -5171,15 +5222,21 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-05-fu2";
-(async () => { try {
-  if (!/^https?:/.test(location.protocol)) return;
+const BUILD = "2026-12-05-bp1";
+// also check whenever the app comes back to the front (home-screen apps on phones stay open for days)
+let lastCheck = 0;
+async function checkNewer() { try {
+  if (!/^https?:/.test(location.protocol) || Date.now() - lastCheck < 30000) return; lastCheck = Date.now();
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
   const m = (await r.text()).match(/const BUILD = "([^"]+)"/);
   if (!m || m[1] === BUILD) return;
   const k = "repaso-reloaded-" + m[1]; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1");
   location.replace(location.pathname + "?v=" + encodeURIComponent(m[1]) + location.hash);
-} catch {} })();
+} catch {} }
+checkNewer();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNewer(); });
+window.addEventListener("pageshow", e => { if (e.persisted) { lastCheck = 0; checkNewer(); } });
+window.addEventListener("focus", () => checkNewer());
 })();
 </script>
 <script src="countries-map.js?v=2" async></script>
