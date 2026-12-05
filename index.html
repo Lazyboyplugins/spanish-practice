@@ -398,11 +398,9 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
   .gear{padding:6px 10px}
   #who .speech-note{display:none}
   .whosel{padding:4px 8px;max-width:150px}
-  /* tabs: one row you can swipe */
-  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:4px max(16px,env(safe-area-inset-left,0px)) 8px;gap:6px;scroll-padding-inline:16px;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:none;padding:6px 13px;font-size:14px;white-space:nowrap}
+  /* tabs: every section shows at once (no swiping, nothing hidden) */
+  .tabs{flex-wrap:wrap;gap:6px;padding:2px 0 6px}
+  .tab{flex:1 1 auto;padding:6px 10px;font-size:13.5px;white-space:nowrap;text-align:center}
   .tab:hover{transform:none}
   /* topic / format / difficulty: one compact line each, swipe sideways if long */
   .controls{gap:8px}
@@ -5171,7 +5169,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-05-fu2";
+const BUILD = "2026-12-05-tb1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
