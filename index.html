@@ -454,6 +454,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button class="tab" role="tab" id="tab-qw" aria-selected="false">Question words</button>
     <button class="tab" role="tab" id="tab-verbs" aria-selected="false">Verbs</button>
     <button class="tab" role="tab" id="tab-rf" aria-selected="false">Reflexive verbs</button>
+    <button class="tab" role="tab" id="tab-fu" aria-selected="false">Future (will)</button>
     <button class="tab" role="tab" id="tab-se" aria-selected="false">ser vs estar</button>
     <button class="tab" role="tab" id="tab-built" aria-selected="false" hidden>gustar</button>
     <button class="tab" role="tab" id="tab-nouns" aria-selected="false">Nouns</button>
@@ -593,6 +594,12 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
         <div class="row"><span class="lbl">Practise</span><div class="seg" id="rfsets"></div></div>
         <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
         <div class="cheat" id="rfcheat"></div>
+      </section>
+
+      <section id="panel-fu" class="controls" hidden>
+        <div class="row"><span class="lbl">Practise</span><div class="seg" id="fusets"></div></div>
+        <div class="row"><span class="lbl">Format</span><div class="seg fmtseg"></div></div>
+        <div class="cheat" id="fucheat"></div>
       </section>
 
       <section id="panel-gr" class="controls" hidden>
@@ -1338,7 +1345,9 @@ const XT_GG = {
   "gg-switch": "Switch when you answer: a ti te → a mí me, tu → mi", "gg-qword": "Qué (gusta) or Cuáles (gustan)?",
   "gq-agree": "gusta or gustan in a question (¿Te gustan los perros?)", "gq-pron": "te / le / les in a question", "gq-yesno": "Answering sí / no: Sí, me gusta…",
   "gq-neg": "Two no's: No, no me gusta…", "gq-que": "¿Qué te gusta hacer? (asking what someone likes)", "gq-inf": "Answering ¿Qué te gusta…? (me gusta nadar)",
-  "gq-quien": "¿A quién le gusta…? (who likes…?)", "gq-verb": "gusta + verb: me gusta nadar (not nado / nadando)", "gq-a": "Don't forget a: ¿A quién…? / A mi hermano le…" };
+  "gq-quien": "¿A quién le gusta…? (who likes…?)", "gq-verb": "gusta + verb: me gusta nadar (not nado / nadando)", "gq-a": "Don't forget a: ¿A quién…? / A mi hermano le…",
+  "gn-agree": "Things: gusta (one) or gustan (more than one)", "gn-art": "Keep el / la / los / las: me gusta el café", "gn-sort": "Thing or action? Actions always take gusta",
+  "gn-two": "Two things (el café y el té) take gustan" };
 const XT_GR = { "gr-hi": "Saying hi (hola)", "gr-how": "How are you? and answers (¿Qué tal? Bien, gracias)", "gr-meet": "Meeting someone (me llamo, mucho gusto, igualmente)",
   "gr-reply": "Picking the right reply (gracias → de nada)", "gr-bye": "Saying bye (chao, hasta luego, nos vemos)", "gr-time": "Buenos días, buenas tardes or buenas noches?" };
 const XT_CO = { "co-eu": "Countries in Europe", "co-na": "USA, Canada and Mexico", "co-ca": "Central America and the Caribbean", "co-sa": "South America",
@@ -1351,9 +1360,12 @@ const XT_RF = { "rf-words": "Daily routine words (me levanto, me ducho…)", "rf
   "rf-gustar": "me gusta levantarme (-se changes to -me / -te after gusta)" };
 const XT_NU = { "nu-ord": "Order words: primero, segundo, tercero…", "nu-ordgen": "primer / primera, tercer / tercera (with el or la)", "nu-num": "Numbers 0 to 15",
   "nu-teen": "16 to 29 (dieciséis, veintiuno…)", "nu-tens": "Tens: treinta y uno, cuarenta…", "nu-next": "What comes next?" };
+const XT_FU = { "fu-end": "Future endings: -é, -ás, -á, -emos, -án (hablaré)", "fu-person": "The future form that matches the person", "fu-irr": "Irregular futures: tendré, haré, podré, saldré…",
+  "fu-say": "Saying \"will…\" in Spanish", "fu-mean": "Understanding a future sentence", "fu-when": "Now or later? (todos los días hablo / mañana hablaré)", "fu-words": "Time words: mañana, la próxima semana…",
+  "fu-ira": "voy / vas / va / vamos / van a + verb", "fu-ira-a": "Don't forget a: voy a nadar", "fu-switch": "Answering: ¿Qué harás? → haré (you → I)" };
 const XTOPIC = {};
-for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB], ["rf", XT_RF], ["nu", XT_NU]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
-Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB, XT_RF, XT_NU);
+for (const [t, o] of [["qw", XT_QW], ["verbs", XT_VERBS], ["se", XT_SE], ["nouns", XT_NOUNS], ["time", XT_WORDS], ["sh", XT_SH], ["gg", XT_GG], ["gr", XT_GR], ["co", XT_CO], ["ab", XT_AB], ["rf", XT_RF], ["fu", XT_FU], ["nu", XT_NU]]) for (const k of Object.keys(o)) XTOPIC[k] = t;
+Object.assign(TAGS, XT_QW, XT_VERBS, XT_SE, XT_NOUNS, XT_WORDS, XT_SH, XT_GG, XT_GR, XT_CO, XT_AB, XT_RF, XT_FU, XT_NU);
 
 function tapOpts(correct, cands, focus, n = 3) {
   const seen = new Set([correct]), out = [];
@@ -2252,9 +2264,9 @@ const GG_CUALES = "¿Cuáles…? is plural (which ones), so it takes gustan: ¿C
 const ggAgree = t => t[2] === "p" ? `In the answer, ${t[0]} is more than one thing, so it is gustan. (The question used gusta because qué is one choice.)` : t[2] === "inf" ? `${cap(t[0])} is an action, and actions always take gusta.` : `${cap(t[0])} is one thing, so it is gusta.`;
 const GG_PRON_FIX = { "a mí": "me", "a ti": "te", "a nosotros": "nos", "a ustedes": "les" };
 const ggPronWhy = (who, p) => `${cap(who)} goes with ${p}. ${PAIRS}.`;
-const GG_TABS = [["yn", "¿Te gusta…?"], ["verbs", "Me gusta + verb"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["mix", "Mix"]];
+const GG_TABS = [["yn", "¿Te gusta…?"], ["verbs", "Me gusta + verb"], ["que", "¿Qué te gusta hacer?"], ["who", "¿A quién le gusta…?"], ["ask", "¿Qué le gusta más…?"], ["answer", "Answer: …más"], ["qword", "qué or cuáles?"], ["nouns", "Me gusta + things"], ["sort", "Thing or verb?"], ["mix", "Mix"]];
 const GG_SET_OF = { "gg-que": "ask", "gg-cuales": "ask", "gg-qpron": "ask", "gg-ans": "answer", "gg-apron": "answer", "gg-switch": "answer", "gg-qword": "qword",
-  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who", "gq-verb": "verbs" };
+  "gq-agree": "yn", "gq-pron": "yn", "gq-yesno": "yn", "gq-neg": "yn", "gq-que": "que", "gq-inf": "que", "gq-quien": "who", "gq-a": "who", "gq-verb": "verbs", "gn-agree": "nouns", "gn-art": "nouns", "gn-sort": "sort", "gn-two": "sort" };
 function ggPair(onlyPl) {
   const g = onlyPl ? GG_THINGS[pick([0, 1, 2])].filter(t => t[2] === "p") : pick(GG_THINGS);
   return shuffle(g).slice(0, 2);
@@ -2558,11 +2570,67 @@ function ggVerbs(focus, lv) {
   it.options = tapOpts(right, cc, focus);
   return it;
 }
+// gustar + things (nouns) and gustar + verbs, sorted: me gusta el café, me gustan los perros, me gusta nadar
+// [spanish, english, picture, s = one thing / p = more than one]
+const GN_THINGS = [["el café", "coffee", "☕", "s"], ["el chocolate", "chocolate", "🍫", "s"], ["la pizza", "pizza", "🍕", "s"], ["el helado", "ice cream", "🍦", "s"], ["el queso", "cheese", "🧀", "s"],
+  ["el pan", "bread", "🍞", "s"], ["la leche", "milk", "🥛", "s"], ["el pescado", "fish", "🐟", "s"], ["el arroz", "rice", "🍚", "s"], ["la sopa", "soup", "🍲", "s"],
+  ["las fresas", "strawberries", "🍓", "p"], ["los plátanos", "bananas", "🍌", "p"], ["las manzanas", "apples", "🍎", "p"], ["los tomates", "tomatoes", "🍅", "p"], ["las uvas", "grapes", "🍇", "p"],
+  ["las zanahorias", "carrots", "🥕", "p"], ["los tacos", "tacos", "🌮", "p"], ["los perros", "dogs", "🐶", "p"], ["los gatos", "cats", "🐱", "p"], ["los caballos", "horses", "🐴", "p"],
+  ["las arañas", "spiders", "🕷️", "p"], ["las serpientes", "snakes", "🐍", "p"], ["el fútbol", "football", "⚽", "s"], ["el tenis", "tennis", "🎾", "s"], ["la música", "music", "🎵", "s"],
+  ["los libros", "books", "📚", "p"], ["las películas", "films", "🎬", "p"], ["el verano", "summer", "☀️", "s"], ["el invierno", "winter", "❄️", "s"], ["la lluvia", "the rain", "🌧️", "s"],
+  ["la playa", "the beach", "🏖️", "s"], ["las montañas", "the mountains", "🏔️", "p"], ["los videojuegos", "video games", "🎮", "p"], ["las flores", "flowers", "🌸", "p"]];
+const GN_ACTS = [["nadar", "swimming", "🏊"], ["bailar", "dancing", "💃"], ["leer", "reading", "📖"], ["cocinar", "cooking", "🍳"], ["correr", "running", "🏃"], ["cantar", "singing", "🎤"],
+  ["dormir", "sleeping", "😴"], ["viajar", "travelling", "✈️"], ["dibujar", "drawing", "🎨"], ["jugar al fútbol", "playing football", "⚽"]];
+// [before, pronoun, english, english is he / she?, level]
+const GN_P = [["", "me", "I", 0, 0], ["", "me", "I", 0, 0], ["", "te", "you", 0, 0], ["a mi hermana ", "le", "my sister", 1, 0], ["a mi papá ", "le", "my dad", 1, 0],
+  ["a nosotros ", "nos", "we", 0, 1], ["a mis padres ", "les", "my parents", 0, 1], ["a ella ", "le", "she", 1, 1], ["a ustedes ", "les", "you all", 0, 1]];
+const GN_RULE = "gusta for one thing or an action (me gusta el café, me gusta nadar). gustan for more than one thing (me gustan los perros). Two things together are more than one: me gustan el café y el té.";
+const GN_ART = "Keep el / la / los / las after gusta: me gusta el café (not me gusta café), me gustan los perros.";
+const gnLike = (P, neg) => neg ? (P[3] ? "doesn't like" : "don't like") : (P[3] ? "likes" : "like");
+const gnSay = (P, neg, v, t) => cap(`${P[0]}${neg ? "no " : ""}${P[1]} ${v} ${t}`) + ".";
+function gnNouns(focus, lv) {
+  const P = pickFresh(GN_P.filter(p => p[4] <= lv), "gnp", 2), t = pickFresh(GN_THINGS, "gnt", 10), v = t[3] === "p" ? "gustan" : "gusta", ov = v === "gusta" ? "gustan" : "gusta";
+  const neg = Math.random() < 0.3, en = `${cap(P[2])} ${gnLike(P, neg)} ${t[1]}.`, right = gnSay(P, neg, v, t[0]), bare = t[0].replace(/^(el|la|los|las) /, "");
+  const it = { kind: "tap", type: "choice", topic: "gg", stat: "gustar: things", focus: focus || null, full: right, mq: en, en, ...POL(neg) };
+  const why = t[3] === "p" ? `${cap(t[0])} is more than one, so gustan.` : `${cap(t[0])} is one thing, so gusta.`;
+  const kind = focus === "gn-art" ? "say" : pick(["agree", "agree", "pic", "pic", "say"]);
+  it.explain = `${right} ${why}${neg ? " no goes before " + P[1] + "." : ""}`;
+  if (kind === "agree") {
+    it.lead = "gusta or gustan?"; it.es = gnSay(P, neg, "___", t[0]); it.tested = ["gn-agree"];
+    it.options = shuffle([{ text: v, correct: true }, { text: ov, tag: "gn-agree", msg: why + " " + GN_RULE }, { text: P[1] === "me" ? "gusto" : "gustas", tag: "gn-agree", msg: `Only gusta or gustan. ${P[1]} shows who likes it.` }]);
+    return it;
+  }
+  const c = [{ text: gnSay(P, neg, ov, t[0]), tag: "gn-agree", msg: why }, { text: gnSay(P, neg, v, bare), tag: "gn-art", msg: GN_ART }];
+  if (P[1] === "me") c.push({ text: `${neg ? "No yo" : "Yo"} ${t[3] === "p" ? "gustan" : "gusto"} ${t[0]}.`, tag: "gq-pron", msg: "Say me gusta / me gustan, not yo gusto. The thing pleases me." });
+  else c.push({ text: gnSay([P[0], P[1] === "le" ? "les" : "le"], neg, v, t[0]), tag: "gq-pron", msg: `${P[0].trim() || P[2]} goes with ${P[1]}. ${PAIRS}.` });
+  if (neg) c.push({ text: cap(`${P[0]}${P[1]} no ${v} ${t[0]}`) + ".", tag: "gq-neg", msg: `no goes before ${P[1]}: ${right}` });
+  if (kind === "pic") {
+    it.lead = `${neg ? "👎" : "👍"} ${cap(P[2])}… Pick the sentence`; it.es = ""; it.tested = ["gn-agree", "gn-art"];
+    it.pic = () => el("div", { class: "pic", style: "font-size:84px;text-align:center;line-height:1.2" }, t[2]);
+  } else { it.lead = "Say it in Spanish"; it.es = `${t[2]} ${en}`; it.esLang = "en"; it.en = ""; it.tested = ["gn-agree", "gn-art"]; }
+  it.options = tapOpts(right, c, focus);
+  return it;
+}
+// thing or verb? one thing, more than one, an action, two things, two actions
+function gnSort(focus, lv) {
+  const P = pickFresh(GN_P.filter(p => p[4] <= lv), "gnp", 2), r = Math.random();
+  let es, en, v, why, pic = "";
+  if (r < 0.3) { const a = pickFresh(GN_ACTS, "gna", 4); es = a[0]; en = a[1]; v = "gusta"; pic = a[2]; why = `${a[0]} is an action (a verb). Actions always take gusta.`; }
+  else if (r < 0.45 && lv > 0) { const [a, b] = shuffle(GN_ACTS).slice(0, 2); es = `${a[0]} y ${b[0]}`; en = `${a[1]} and ${b[1]}`; v = "gusta"; why = "Two actions still take gusta: me gusta nadar y bailar."; }
+  else if (r < 0.6) { const [a, b] = shuffle(GN_THINGS.filter(t => t[3] === "s")).slice(0, 2); es = `${a[0]} y ${b[0]}`; en = `${a[1]} and ${b[1]}`; v = "gustan"; why = `Two things together (${a[0]} y ${b[0]}) are more than one, so gustan.`; }
+  else { const t = pickFresh(GN_THINGS, "gnt", 10); es = t[0]; en = t[1]; pic = t[2]; v = t[3] === "p" ? "gustan" : "gusta"; why = t[3] === "p" ? `${cap(t[0])} is more than one thing, so gustan.` : `${cap(t[0])} is one thing, so gusta.`; }
+  const full = gnSay(P, false, v, es), enS = `${cap(P[2])} ${gnLike(P, false)} ${en}.`;
+  return { kind: "tap", type: "choice", topic: "gg", stat: "gustar: thing or verb?", focus: focus || null, tested: [es.includes(" y ") && v === "gustan" ? "gn-two" : "gn-sort"],
+    lead: "Thing or action? gusta or gustan?", es: gnSay(P, false, "___", es), en: `${pic ? pic + " " : ""}${enS}`, full, mq: enS, explain: `${why} ${GN_RULE}`,
+    options: shuffle([{ text: v, correct: true }, { text: v === "gusta" ? "gustan" : "gusta", tag: v === "gustan" && es.includes(" y ") ? "gn-two" : "gn-sort", msg: why }]) };
+}
 function makeGG(focus) {
   const sel = state.settings.ggset || "yn", lv = levelOf("gg");
-  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["yn", "yn", "verbs", "verbs", "que", "que", "who", "who", "ask", "answer", "qword"]) : sel;
+  let set = sel === "mix" || !GG_TABS.some(t => t[0] === sel) ? pick(["yn", "yn", "verbs", "verbs", "nouns", "nouns", "sort", "que", "que", "who", "who", "ask", "answer", "qword"]) : sel;
   if (focus && GG_SET_OF[focus] && (sel === "mix" || GG_SET_OF[focus] === set)) set = GG_SET_OF[focus]; else focus = null;
   if (set === "verbs") return ggVerbs(focus, lv);
+  if (set === "nouns") return gnNouns(focus, lv);
+  if (set === "sort") return gnSort(focus, lv);
   return set === "yn" ? gqYesNo(focus, lv) : set === "que" ? gqQue(focus, lv) : set === "who" ? gqWho(focus, lv) : set === "ask" ? ggAsk(focus, lv) : set === "answer" ? ggAnswer(focus, lv) : ggQword(focus, lv);
 }
 /* ----- reflexive verbs (me levanto, te duchas…) ----- */
@@ -2720,6 +2788,155 @@ function rfFun(kind, base) {
   const w = ps[0];
   return { ...base, type: "choice", stat: "games: listen and answer", lead: "Listen to the question, then tap the best answer", es: w[0], en: "", full: w[0], mq: w[1], listen: true,
     explain: `${w[0]} → ${w[1]}`, options: tapOpts(w[1], ps.slice(1).map(o => ({ text: o[1], tag: "other", msg: `You heard ${w[0]} That answer goes with ${o[0]}` })), null) };
+}
+/* ----- future simple (hablaré, comeré, tendré…) and ir a + verb ----- */
+const FU_END = ["é", "ás", "á", "emos", "án"];
+const FU_IRR = { tener: "tendr", hacer: "har", poder: "podr", salir: "saldr", venir: "vendr", decir: "dir", poner: "pondr", saber: "sabr", querer: "querr" };
+const fuStem = inf => FU_IRR[inf.replace(/se$/, "")] || inf.replace(/se$/, "");
+const fuForm = (inf, j) => fuStem(inf) + FU_END[j];
+// a wrong "regular" future for an irregular verb: teneré, haceré
+const fuReg = (inf, j) => inf + FU_END[j];
+const FU_PRES_IRR = { ir: ["voy", "vas", "va", "vamos", "van"], estar: ["estoy", "estás", "está", "estamos", "están"], tener: ["tengo", "tienes", "tiene", "tenemos", "tienen"],
+  hacer: ["hago", "haces", "hace", "hacemos", "hacen"], poder: ["puedo", "puedes", "puede", "podemos", "pueden"], salir: ["salgo", "sales", "sale", "salimos", "salen"],
+  venir: ["vengo", "vienes", "viene", "venimos", "vienen"], decir: ["digo", "dices", "dice", "decimos", "dicen"], poner: ["pongo", "pones", "pone", "ponemos", "ponen"],
+  saber: ["sé", "sabes", "sabe", "sabemos", "saben"], jugar: ["juego", "juegas", "juega", "jugamos", "juegan"], ver: ["veo", "ves", "ve", "vemos", "ven"] };
+const fuPres = (inf, j) => { if (FU_PRES_IRR[inf]) return FU_PRES_IRR[inf][j]; const st = inf.slice(0, -2), e = inf.slice(-2);
+  return st + (e === "ar" ? ["o", "as", "a", "amos", "an"] : e === "er" ? ["o", "es", "e", "emos", "en"] : ["o", "es", "e", "imos", "en"])[j]; };
+// [infinitive, english (the "will …" part), [[spanish rest, english rest], …], level]
+const FU_VERBS = [
+  ["hablar", "speak", [["español", "Spanish"], ["con mi abuela", "to my grandma"]], 0], ["comer", "eat", [["pizza", "pizza"], ["en un restaurante", "in a restaurant"]], 0],
+  ["viajar", "travel", [["a México", "to Mexico"], ["a Colombia", "to Colombia"]], 0], ["estudiar", "study", [["español", "Spanish"], ["para el examen", "for the exam"]], 0],
+  ["trabajar", "work", [["en casa", "at home"], ["mucho", "a lot"]], 0], ["nadar", "swim", [["en el mar", "in the sea"], ["en la piscina", "in the pool"]], 0],
+  ["bailar", "dance", [["salsa", "salsa"], ["en la fiesta", "at the party"]], 0], ["jugar", "play", [["al fútbol", "football"], ["al tenis", "tennis"]], 0],
+  ["visitar", "visit", [["a mis abuelos", "my grandparents"], ["el museo", "the museum"]], 0], ["comprar", "buy", [["un carro nuevo", "a new car"], ["pan", "bread"]], 0],
+  ["ir", "go", [["a la playa", "to the beach"], ["al cine", "to the cinema"]], 0], ["ver", "watch", [["una película", "a film"], ["el partido", "the match"]], 0],
+  ["vivir", "live", [["en Perú", "in Peru"], ["cerca de la playa", "near the beach"]], 1], ["escribir", "write", [["un correo", "an email"], ["una carta", "a letter"]], 1],
+  ["aprender", "learn", [["a nadar", "to swim"], ["a cocinar", "to cook"]], 1], ["estar", "be", [["en casa", "at home"], ["en la playa", "at the beach"]], 1],
+  ["tener", "have", [["una fiesta", "a party"], ["un perro", "a dog"]], 0], ["hacer", "do", [["la tarea", "the homework"], ["ejercicio", "exercise"]], 0],
+  ["salir", "go out", [["con mis amigos", "with my friends"], ["a las ocho", "at eight"]], 0], ["poder", "be able to", [["venir", "come"], ["nadar", "swim"]], 1],
+  ["venir", "come", [["a la fiesta", "to the party"], ["a mi casa", "to my house"]], 1], ["decir", "say", [["la verdad", "the truth"], ["hola", "hello"]], 1],
+  ["poner", "set", [["la mesa", "the table"]], 1], ["saber", "know", [["la respuesta", "the answer"], ["la verdad", "the truth"]], 1]];
+const FU_TIME = [["mañana", "tomorrow"], ["el sábado", "on Saturday"], ["la próxima semana", "next week"], ["el próximo año", "next year"], ["este fin de semana", "this weekend"],
+  ["esta noche", "tonight"], ["pasado mañana", "the day after tomorrow"], ["en el verano", "in the summer"]];
+const FU_NOW = [["ahora", "now"], ["todos los días", "every day"], ["siempre", "always"], ["normalmente", "usually"]];
+const FU_TABS = [["end", "Pick the form"], ["irr", "tendré, haré…"], ["say", "Say it / What does it mean?"], ["when", "Now or later?"], ["ira", "voy a + verb"], ["ask", "Ask and answer"], ["mix", "Mix"]];
+const FU_SET_OF = { "fu-end": "end", "fu-person": "end", "fu-irr": "irr", "fu-say": "say", "fu-mean": "say", "fu-when": "when", "fu-words": "when", "fu-ira": "ira", "fu-ira-a": "ira", "fu-switch": "ask" };
+const FU_RULE = "Future (will): keep the whole verb and add -é, -ás, -á, -emos, -án. The same endings for -ar, -er and -ir verbs: hablaré, comeré, viviré.";
+const FU_IRR_RULE = "A few verbs change the front part, but the endings stay the same: tener → tendré, hacer → haré, poder → podré, salir → saldré, venir → vendré, decir → diré, poner → pondré, saber → sabré.";
+const FU_IRA = "ir a + verb = going to: voy a nadar (I'm going to swim). voy / vas / va / vamos / van + a + the whole verb. It means almost the same as nadaré.";
+const FU_ACC = "Every future form has an accent except nosotros: hablaré, hablarás, hablará, hablaremos, hablarán.";
+const FU_P = [{ es: "yo", en: "I", i: 0 }, { es: "tú", en: "you", i: 1 }, { es: "ella", en: "she", i: 2 }, { es: "él", en: "he", i: 2 }, { es: "mi papá", en: "my dad", i: 2 }, { es: "mi hermana", en: "my sister", i: 2 },
+  { es: "nosotros", en: "we", i: 3 }, { es: "ellos", en: "they", i: 4 }, { es: "ustedes", en: "you all", i: 4 }, { es: "mis amigos", en: "my friends", i: 4 }];
+const fuVerbs = (lv, irrOnly) => FU_VERBS.filter(v => v[3] <= lv && (!irrOnly || FU_IRR[v[0]]));
+for (const [k, v] of Object.entries({ "próxima": "next", "próximo": "next", "pasado mañana": "the day after tomorrow", pasado: "past / after (pasado mañana = the day after tomorrow)", semana: "week",
+  "año": "year", fin: "end (fin de semana = weekend)", verano: "summer", normalmente: "usually", siempre: "always", ahora: "now", verdad: "truth", respuesta: "answer", correo: "email", carta: "letter",
+  museo: "museum", cine: "cinema", "película": "film / movie", partido: "match / game", fiesta: "party", mesa: "table", ejercicio: "exercise", piscina: "swimming pool", examen: "exam" })) GLOSS[k] = GLOSS[k] || v;
+for (const [inf, en] of FU_VERBS) FU_END.forEach((e, j) => { const f = fuForm(inf, j); GLOSS[f] = GLOSS[f] || `${["I", "you", "he / she", "we", "they"][j]} will ${en} (${inf})`; });
+const fuEnNow = (i, ven) => ven === "be able to" ? "can" : ven === "be" ? (i === 0 ? "am" : i === 2 ? "is" : "are") : i === 2 ? s3w(ven.split(" ")[0]) + ven.slice(ven.split(" ")[0].length) : ven;
+function fuPerson(lv) { return FU_P[pickFresh(lv ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] : [0, 0, 1, 2, 3, 4, 6], "fup" + lv, lv ? 4 : 3)]; }
+function fuParts(lv, irrOnly) {
+  const V = pickFresh(fuVerbs(lv, irrOnly), "fuv" + (irrOnly ? "i" : ""), 5), [inf, ven, rests] = V, R = pick(rests), T = pick(FU_TIME), P = fuPerson(lv);
+  const es = (form, time = T[0]) => `${cap(P.es)} ${form} ${R[0]} ${time}.`;
+  return { inf, ven, R, T, P, i: P.i, right: fuForm(inf, P.i), es, en: `${cap(P.en)} will ${ven} ${R[1]} ${T[1]}.` };
+}
+function fuForms(focus, lv, irrOnly) {
+  const X = fuParts(lv, irrOnly), { inf, P, i, right } = X, irr = !!FU_IRR[inf];
+  const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: " + inf, focus: focus || null, tested: irr ? ["fu-irr", "fu-person"] : ["fu-end", "fu-person"],
+    lead: "Pick the future form", es: X.es("___"), en: `${inf} · ${X.en}`, full: X.es(right), mq: X.en,
+    explain: `${inf} → ${FU_END.map((e, j) => fuForm(inf, j)).join(", ")}. ${irr ? FU_IRR_RULE : FU_RULE}` };
+  const c = OTHER_P[i].map(j => ({ text: fuForm(inf, j), tag: "fu-person", msg: `${fuForm(inf, j)} is the ${PERS[j]} form. ${cap(P.es)} needs ${right}.` }));
+  c.push({ text: fuPres(inf, i), tag: "fu-end", msg: `${fuPres(inf, i)} is now (the present). For will, add the future ending: ${right}.` });
+  if (irr) c.push({ text: fuReg(inf, i), tag: "fu-irr", msg: `${inf} is one of the irregular ones: ${right}, not ${fuReg(inf, i)}. ${FU_IRR_RULE}` });
+  else c.push({ text: inf, tag: "fu-end", msg: `${inf} is the plain verb. Add the ending for ${P.es}: ${right}.` });
+  it.options = tapOpts(right, c, focus);
+  return it;
+}
+function fuSay(focus, lv) {
+  const X = fuParts(lv), { inf, ven, R, T, P, i, right } = X, full = X.es(right);
+  const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: say it", focus: focus || null, full, mq: X.en, explain: `${X.en} = ${full} ${FU_IRR[inf] ? FU_IRR_RULE : FU_RULE}` };
+  if (Math.random() < 0.5) {
+    it.lead = "Say it in Spanish"; it.es = X.en; it.esLang = "en"; it.en = ""; it.tested = ["fu-say"];
+    const c = [{ text: X.es(fuPres(inf, i)), tag: "fu-end", msg: `${fuPres(inf, i)} is now. "will ${ven}" is ${right}.` },
+      { text: X.es(fuForm(inf, OTHER_P[i][0])), tag: "fu-person", msg: `${fuForm(inf, OTHER_P[i][0])} is the ${PERS[OTHER_P[i][0]]} form. ${cap(P.es)} needs ${right}.` },
+      { text: X.es(FU_IRR[inf] ? fuReg(inf, i) : inf), tag: FU_IRR[inf] ? "fu-irr" : "fu-end", msg: FU_IRR[inf] ? FU_IRR_RULE : `Add the ending to the whole verb: ${right}.` }];
+    it.options = tapOpts(full, c, focus);
+  } else {
+    it.lead = "What does this mean?"; it.es = full; it.en = ""; it.noGloss = true; it.sayFirst = true; it.tested = ["fu-mean"];
+    const PE = cap(P.en), wrongP = FU_P.find(q => q.i !== i && !(i === 1 && q.i === 4) && !(i === 4 && q.i === 1));
+    const c = [{ text: `${PE} ${fuEnNow(i, ven)} ${R[1]} now.`, tag: "fu-mean", msg: `${right} has the future ending, so it means will: ${X.en}` },
+      { text: `${cap(wrongP.en)} will ${ven} ${R[1]} ${T[1]}.`, tag: "fu-person", msg: `${right} is the ${PERS[i]} form: ${X.en}` },
+      { text: `${PE} will ${ven} ${R[1]} ${pick(FU_TIME.filter(t => t !== T))[1]}.`, tag: "fu-words", msg: `${T[0]} = ${T[1]}.` }];
+    it.options = tapOpts(X.en, c, focus);
+  }
+  return it;
+}
+// now or later? the time word decides
+function fuWhen(focus, lv) {
+  if (Math.random() < 0.3 || focus === "fu-words") {
+    const T = pickFresh([...FU_TIME, ...FU_NOW], "fut", 4), fut = FU_TIME.includes(T);
+    const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: time words", focus: focus || null, tested: ["fu-words"], lead: "What does this mean?", es: T[0], en: "", noGloss: true, sayFirst: true, full: T[0], mq: T[1],
+      explain: `${T[0]} = ${T[1]}. ${fut ? "It talks about later, so use the future: mañana hablaré." : "It talks about now or a habit, so use the present: todos los días hablo."}` };
+    it.options = tapOpts(T[1], shuffle([...FU_TIME, ...FU_NOW]).filter(x => x !== T).map(x => ({ text: x[1], tag: "fu-words", msg: `"${x[1]}" is ${x[0]}. ${T[0]} = ${T[1]}.` })), focus);
+    return it;
+  }
+  const X = fuParts(lv), { inf, P, i } = X, later = Math.random() < 0.55, N = pick(FU_NOW), time = later ? X.T : N, right = later ? fuForm(inf, i) : fuPres(inf, i), other = later ? fuPres(inf, i) : fuForm(inf, i);
+  const en = later ? X.en : `${cap(P.en)} ${fuEnNow(i, X.ven)} ${X.R[1]} ${N[1]}.`;
+  const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: now or later?", focus: focus || null, tested: ["fu-when"], lead: "Now or later? Pick the verb", es: X.es("___", time[0]), en: `${inf} · ${time[0]} = ${time[1]}`,
+    full: X.es(right, time[0]), mq: en, explain: `${time[0]} = ${time[1]}. ${later ? "Later, so the future: " + right + "." : "Now or a habit, so the present: " + right + "."} ${FU_RULE}` };
+  it.options = tapOpts(right, [{ text: other, tag: "fu-when", msg: later ? `${time[0]} means ${time[1]}, so it is later: ${right} (will).` : `${time[0]} means ${time[1]}, so it is the present: ${right}.` },
+    { text: later ? fuForm(inf, OTHER_P[i][0]) : fuPres(inf, OTHER_P[i][0]), tag: "fu-person", msg: `That is the ${PERS[OTHER_P[i][0]]} form. ${cap(P.es)} needs ${right}.` }], focus);
+  return it;
+}
+// ir a + verb: voy a nadar
+const IRA = ["voy", "vas", "va", "vamos", "van"];
+function fuIrA(focus, lv) {
+  const X = fuParts(lv), { inf, ven, R, T, P, i } = X, ira = `${IRA[i]} a ${inf}`, full = X.es(ira), en = `${cap(P.en)} ${i === 0 ? "am" : i === 2 ? "is" : "are"} going to ${ven} ${R[1]} ${T[1]}.`;
+  const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: ir a + verb", focus: focus || null, full, mq: en, explain: `${full} = ${en} ${FU_IRA}` };
+  const kind = pick(["ir", "ir", "a", "same"]);
+  if (kind === "ir") {
+    it.lead = "voy, vas, va, vamos or van?"; it.es = X.es(`___ a ${inf}`); it.en = en; it.tested = ["fu-ira"];
+    it.options = tapOpts(IRA[i], IRA.filter((x, j) => j !== i).map((x, j2) => ({ text: x, tag: "fu-ira", msg: `${x} is the ${PERS[IRA.indexOf(x)]} form of ir. ${cap(P.es)} needs ${IRA[i]}: ${ira}.` })), focus);
+  } else if (kind === "a") {
+    it.lead = "Say it in Spanish"; it.es = en; it.esLang = "en"; it.en = ""; it.tested = ["fu-ira-a", "fu-ira"];
+    it.options = tapOpts(full, [{ text: X.es(`${IRA[i]} ${inf}`), tag: "fu-ira-a", msg: `Don't forget a: ${ira}.` },
+      { text: X.es(`${IRA[i]} a ${fuPres(inf, i)}`), tag: "fu-ira", msg: `After ir a the verb stays whole: ${ira}.` },
+      { text: X.es(`${IRA[OTHER_P[i][0]]} a ${inf}`), tag: "fu-ira", msg: `${cap(P.es)} goes with ${IRA[i]}: ${ira}.` }], focus);
+  } else {
+    const fut = X.es(fuForm(inf, i));
+    it.lead = "Which one means the same?"; it.es = full; it.en = en; it.full = fut; it.tested = ["fu-ira"];
+    it.explain = `${full} ≈ ${fut} Both talk about later. ${FU_IRA}`;
+    it.options = tapOpts(fut, [{ text: X.es(fuPres(inf, i)), tag: "fu-ira", msg: `${fuPres(inf, i)} is now. ${IRA[i]} a ${inf} is later, like ${fuForm(inf, i)}.` },
+      { text: X.es(fuForm(inf, OTHER_P[i][0])), tag: "fu-person", msg: `${IRA[i]} is ${PERS[i]}, so it's ${fuForm(inf, i)}.` }], focus);
+  }
+  return it;
+}
+// ask and answer: ¿Qué harás mañana? → Mañana jugaré al fútbol. (tú → yo)
+function fuAsk(focus, lv) {
+  const V = pickFresh(fuVerbs(lv).filter(v => !["poder", "saber", "decir", "estar"].includes(v[0])), "fuqa", 5), [inf, ven, rests] = V, R = pick(rests), T = pick(FU_TIME);
+  const yn = Math.random() < 0.5, neg = yn && Math.random() < 0.4;
+  const q = yn ? `¿${cap(fuForm(inf, 1))} ${R[0]} ${T[0]}?` : `¿Qué harás ${T[0]}?`, qen = yn ? `Will you ${ven} ${R[1]} ${T[1]}?` : `What will you do ${T[1]}?`;
+  const ans = f => yn ? `${neg ? "No, no" : "Sí,"} ${f} ${R[0]} ${T[0]}.` : `${cap(T[0])} ${f} ${R[0]}.`, right = ans(fuForm(inf, 0));
+  const it = { kind: "tap", type: "choice", topic: "fu", stat: "future: ask and answer", focus: focus || null, tested: ["fu-switch"], lead: "Pick the right answer", es: q, en: qen, full: right, mq: qen,
+    explain: `${q} → ${right} The question says ${yn ? fuForm(inf, 1) : "harás"} (you). You answer about yourself, so ${fuForm(inf, 0)} (I).${neg ? " Two no's: No, no…" : ""}` };
+  if (yn) Object.assign(it, POL(neg));
+  it.options = tapOpts(right, [{ text: ans(fuForm(inf, 1)), tag: "fu-switch", msg: `That repeats the question (you). Answer about yourself: ${fuForm(inf, 0)}.` },
+    { text: ans(fuPres(inf, 0)), tag: "fu-end", msg: `${fuPres(inf, 0)} is now. The question is about later: ${fuForm(inf, 0)}.` },
+    { text: ans(fuForm(inf, 2)), tag: "fu-person", msg: `${fuForm(inf, 2)} is he / she. You answer about yourself: ${fuForm(inf, 0)}.` }], focus);
+  return it;
+}
+function makeFU(focus, any) {
+  const sel = any ? "mix" : state.settings.fuset || "end", lv = levelOf("fu");
+  let set = sel === "mix" || !FU_TABS.some(t => t[0] === sel) ? pick(["end", "end", "irr", "say", "say", "when", "ira", "ask"]) : sel;
+  if (focus && FU_SET_OF[focus] && (sel === "mix" || FU_SET_OF[focus] === set)) set = FU_SET_OF[focus]; else focus = null;
+  return set === "end" ? fuForms(focus, lv) : set === "irr" ? fuForms(focus, Math.max(lv, 1), true) : set === "say" ? fuSay(focus, lv) : set === "when" ? fuWhen(focus, lv) : set === "ira" ? fuIrA(focus, lv) : fuAsk(focus, lv);
+}
+// games: future form ↔ "I will …"
+function fuGamePool() {
+  const sel = state.settings.fuset || "end";
+  if (sel === "when") return [...FU_TIME, ...FU_NOW].map(t => [t[0], t[1], ""]);
+  if (sel === "ira") return fuVerbs(1).slice(0, 12).map(v => [`voy a ${v[0]}`, `I'm going to ${v[1]}`, ""]);
+  const vs = fuVerbs(sel === "irr" ? 1 : levelOf("fu"), sel === "irr");
+  return vs.flatMap(([inf, en]) => [0, 1, 2, 3, 4].map(j => [fuForm(inf, j), `${["I", "you", "he / she", "we", "they"][j]} will ${en}`, ""]));
 }
 /* ----- numbers: order words (primero, segundo…) and counting ----- */
 // [masculine, feminine, english, short form before a boy word, emoji]
@@ -3454,11 +3671,11 @@ function renderCOPanel() {
 }
 function makeX(focus) {
   if (topic === "mixq") return makeMixQ(focus);
-  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "rf" ? makeRF(focus) : topic === "nu" ? makeNU(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
+  return applyFormat(topic === "qw" ? makeQW(focus) : topic === "verbs" ? makeVerb(focus) : topic === "se" ? makeSE(focus) : topic === "sh" ? makeSH(focus) : topic === "gg" ? makeGG(focus) : topic === "gr" ? makeGR(focus) : topic === "rf" ? makeRF(focus) : topic === "fu" ? makeFU(focus) : topic === "nu" ? makeNU(focus) : topic === "co" ? makeCO(focus) : topic === "ab" ? makeAB(focus) : topic === "time" ? makeTimeTopic(focus) : makeNouns(focus));
 }
 
 /* ----- rendering for these items ----- */
-const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet", rf: "Reflexive verbs", nu: "Numbers" };
+const TOPIC_TITLE = { mixq: "Your quiz", qw: "Question words", verbs: "Verbs", se: "ser vs estar", nouns: "Nouns", time: "Time", sh: "Sports & hobbies", gg: "gustar questions", gr: "Greetings", co: "Countries", ab: "Alphabet", rf: "Reflexive verbs", fu: "Future (will)", nu: "Numbers" };
 function renderTap(box, it) {
   if (it.polText) box.append(el("div", {}, el("span", { class: "pol " + it.pol }, it.polText)));
   box.append(el("p", { class: "en" }, el("b", {}, it.lead), it.en ? " · " + it.en : ""));
@@ -3657,6 +3874,14 @@ function renderGGPanel() {
     el("div", { class: "cheat-grid" }, GV_P.filter((p, k) => k !== 3).map(([a, p]) => el("div", {}, `(${a}) `, b(`${p} gusta bailar`)))),
     el("p", {}, GV_RULE), el("p", {}, b("¿Te gusta nadar?"), " → ", b("Sí, me gusta nadar."), " / ", b("No, no me gusta nadar."), " ", GQ_SWITCH),
     el("p", {}, b("¿A tu hermano le gusta cocinar?"), " → ", b("Sí, a mi hermano le gusta cocinar.")));
+  if (sel === "nouns") return box.append(el("h2", {}, "Me gusta + things"),
+    el("p", {}, g1, " for one thing: ", b("Me gusta el café."), " ", g2(), " for more than one: ", b("Me gustan los perros.")),
+    el("p", {}, GN_ART), el("p", {}, "Who likes it: ", b("A mi hermana le gustan las fresas."), " ", b("A nosotros nos gusta la playa."), " Not liking it: ", b("No me gusta la lluvia.")),
+    el("p", {}, PAIRS));
+  if (sel === "sort") return box.append(el("h2", {}, "Thing or verb? gusta or gustan?"), el("div", { class: "cheat-grid" },
+      el("div", {}, "an action: ", b("me gusta nadar")), el("div", {}, "two actions: ", b("me gusta nadar y bailar")),
+      el("div", {}, "one thing: ", b("me gusta la pizza")), el("div", {}, "more than one: ", b("me gustan los tacos")), el("div", {}, "two things: ", b("me gustan el café y el té"))),
+    el("p", {}, GN_RULE));
   if (sel === "yn") return box.append(el("h2", {}, "Do you like…? ¿Te gusta…?"),
     el("p", {}, "Ask a friend: ", b("¿Te gusta el fútbol?"), " ", b("¿Te gustan los perros?"), " gusta for one thing or an action, ", g2(), " for more than one."),
     el("p", {}, "Ask about someone else: ", b("¿A tu hermano le gusta bailar?"), " ", b("¿A ustedes les gustan los gatos?")),
@@ -3693,6 +3918,25 @@ function renderRFPanel() {
     el("p", {}, "Stem changes: ", b("me despierto"), " (e→ie), ", b("me visto"), " (e→i), ", b("me acuesto"), " (o→ue). Not with nosotros: ", b("nos despertamos"), "."),
     el("p", {}, "Without -se the verb is done to something else: ", b("levanto pesas"), " (I lift weights), ", b("me levanto"), " (I get up)."));
 }
+function renderFUPanel() {
+  const sel = state.settings.fuset || "end"; segButtons("#fusets", FU_TABS, sel, "fuset");
+  const box = $("#fucheat"); box.replaceChildren();
+  const b = t => el("b", { class: "es-i" }, t), row = inf => el("div", { class: "cheat-grid" }, PERS.map((p, j) => el("div", {}, p + " ", el("b", { class: "vb" }, fuForm(inf, j)))));
+  if (sel === "ira") return box.append(el("h2", {}, "Going to · voy a + verb"), el("p", {}, FU_IRA),
+    el("div", { class: "cheat-grid" }, PERS.map((p, j) => el("div", {}, p + " ", el("b", { class: "vb" }, IRA[j] + " a nadar")))),
+    el("p", {}, b("Voy a viajar a México."), " ≈ ", b("Viajaré a México."), " Both mean later. voy a… is very common when you speak."));
+  if (sel === "when") return box.append(el("h2", {}, "Now or later?"), el("p", {}, "The time word tells you. Later → the future: ", b("Mañana comeré pizza."), " Now or every day → the present: ", b("Todos los días como pizza.")),
+    el("h3", {}, "Later · tap to hear"), el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, FU_TIME.map(t => sayChip(t[0], t[1]))),
+    el("h3", {}, "Now / usually"), el("div", { class: "row", style: "gap:6px;flex-wrap:wrap" }, FU_NOW.map(t => sayChip(t[0], t[1]))));
+  if (sel === "irr") return box.append(el("h2", {}, "Irregular futures · same endings, new front"), el("p", {}, FU_IRR_RULE),
+    el("div", { class: "cheat-grid" }, Object.entries(FU_IRR).filter(([k]) => k !== "querer").map(([k]) => el("div", {}, k + " → ", el("b", { class: "vb" }, fuForm(k, 0)), " (I will…)"))), row("tener"));
+  if (sel === "ask") return box.append(el("h2", {}, "Ask and answer"), el("p", {}, b("¿Qué harás mañana?"), " (What will you do tomorrow?) → ", b("Mañana jugaré al fútbol.")),
+    el("p", {}, b("¿Viajarás a México el próximo año?"), " → ", b("Sí, viajaré a México el próximo año."), " / ", b("No, no viajaré…")),
+    el("p", {}, "Switch when you answer: harás → ", b("haré"), ", viajarás → ", b("viajaré"), " (you → I)."));
+  box.append(el("h2", {}, "Future (will) · hablaré, comeré, viviré"), el("p", {}, FU_RULE), row("hablar"), el("p", {}, FU_ACC),
+    el("p", {}, "Irregulars keep the endings: ", b("tendré"), ", ", b("haré"), ", ", b("podré"), ", ", b("saldré"), ". The ", b("tendré, haré…"), " button practises them."),
+    el("p", {}, "Press and hold (or right-click) a verb to see all its forms, now and future."));
+}
 function renderGRPanel() {
   const sel = state.settings.grset || "words"; segButtons("#grsets", GR_TABS, sel, "grset");
   const box = $("#grcheat"); box.replaceChildren();
@@ -3713,7 +3957,7 @@ function renderGRPanel() {
 }
 function applyXSettings() {
   document.querySelectorAll("#qwmodes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === (state.settings.qw || "mix")));
-  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderRFPanel(); renderNUPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel(); if ($("#tab-body")) markBodyTab();
+  renderVerbPanel(); renderNounsPanel(); renderTimePanel(); renderSHPanel(); renderGGPanel(); renderGRPanel(); renderRFPanel(); renderFUPanel(); renderNUPanel(); renderCOPanel(); renderABPanel(); renderFmtSegs(); renderDiffSegs(); renderQBPanel(); if ($("#tab-body")) markBodyTab();
 }
 
 /* ---------- gustar: build the question from tiles (worksheet style) ---------- */
@@ -3874,7 +4118,7 @@ const FMT_NAMES = [["mix", "Mix"], ["tap", "Tap the answer"], ["type", "Type it"
 const NO_LOWER = new Set([...NAMES.map(n => n.toLowerCase()), "lima", "bogotá"]);
 const LEVEL_NAME = ["⭐ Easy", "⭐⭐ Medium", "⭐⭐⭐ Hard"];
 const DIFF_NAMES = [["auto", "Auto (grows with you)"], ["0", "Easy"], ["1", "Medium"], ["2", "Hard"]];
-const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"], ["panel-rf", "rf"], ["panel-nu", "nu"]];
+const DIFF_PANELS = [["panel-built", "gustar"], ["panel-qw", "qw"], ["panel-verbs", "verbs"], ["panel-se", "se"], ["panel-nouns", "nouns"], ["panel-time", "time"], ["panel-sh", "sh"], ["panel-gg", "gg"], ["panel-gr", "gr"], ["panel-co", "co"], ["panel-ab", "ab"], ["panel-rf", "rf"], ["panel-fu", "fu"], ["panel-nu", "nu"]];
 const DIFF_HELP = { ab: "Easy: short words to spell. Medium and Hard add longer words, names and ll, ñ, rr.", time: "Hard: no digital time, any 5 minutes, and you type the time yourself.", co: "Easy: the most common countries. Medium adds the rest of Latin America and more of Europe. Hard adds the rest." };
 function diffOf(t) { const d = (state.settings.diff || {})[t]; return d == null ? "auto" : d; }
 function renderDiffSegs() {
@@ -3968,11 +4212,12 @@ function renderFmtSegs() {
 }
 
 /* ----- general quiz builder ----- */
-const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["conj", "Verb conjugations only"], ["rf", "Reflexive verbs"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["nu", "Numbers & first, second…"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
+const QB_TOPICS = [["qw", "Question words"], ["verbs", "Verbs (incl. gustar)"], ["conj", "Verb conjugations only"], ["rf", "Reflexive verbs"], ["fu", "Future (will)"], ["se", "ser vs estar"], ["face", "The face"], ["body", "The body"], ["people", "People"], ["animals", "Animals"], ["food", "Food & drink"], ["clothes", "Clothes"], ["house", "The house"], ["kitchen", "Kitchen"], ["bedroom", "Bedroom"], ["bathroom", "Bathroom"], ["town", "Around town"], ["transport", "Transport"], ["nature", "Nature & weather"], ["sports", "Sports"], ["things", "Everyday things"], ["nu", "Numbers & first, second…"], ["time", "Telling the time"], ["clock", "Clock only (hard)"], ["days", "Days"], ["months", "Months"], ["sh", "Sports & hobbies"], ["gg", "gustar questions"], ["gr", "Greetings"], ["co", "Countries"], ["ab", "Alphabet"]];
 const QB_FMTS = [["tap", "Tap the answer"], ["type", "Type it"], ["build", "Build the sentence"]];
 function qbConf() {
   const q = state.settings.qbuild || (state.settings.qbuild = {});
   if (!Array.isArray(q.topics)) { q.topics = QB_TOPICS.map(t => t[0]).filter(k => k !== "clock" && k !== "conj"); q.rf = 1; q.nu = 1; }
+  if (!q.fu) { q.fu = 1; if (QB_TOPICS.every(([k]) => k === "fu" || k === "rf" || k === "nu" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("fu")) q.topics.push("fu"); }
   if (!q.rf) { q.rf = 1; if (QB_TOPICS.every(([k]) => k === "rf" || k === "nu" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("rf")) q.topics.push("rf"); }
   if (!q.nu) { q.nu = 1; if (QB_TOPICS.every(([k]) => k === "nu" || k === "conj" || k === "clock" || q.topics.includes(k)) && !q.topics.includes("nu")) q.topics.push("nu"); }
   if (!Array.isArray(q.verbs)) q.verbs = [];
@@ -4004,6 +4249,7 @@ function makeMixQ(focus) {
   else if (t === "co") it = makeCO(f, true);
   else if (t === "ab") it = makeAB(f, true, q.fmts);
   else if (t === "rf") it = makeRF(f, true);
+  else if (t === "fu") it = makeFU(f, true);
   else if (t === "nu") it = makeNU(f, true);
   else if (t === "verbs" || t === "conj") { const keep = state.settings.verb2; state.settings.verb2 = q.verbs; try { it = makeVerb(f, t === "conj" ? "conj" : "sent"); } finally { state.settings.verb2 = keep; } }
   else if (t === "time") it = makeTime(f);
@@ -4112,6 +4358,7 @@ function funPool(t, depth = 0, conjOnly = false) {
     case "sports": return N(SP_ALLW);
     case "conj": return funPool("verbs", depth, true);
     case "rf": return RF_WORDS.map(w => [w[0], w[1], w[2]]);
+    case "fu": return fuGamePool();
     case "nu": return (state.settings.nuset === "count" && !depth) ? [...Array(21).keys()].map(n => [numEs(n), String(n), ""]) : nuGamePool();
     case "verbs": {
       // one verb picked: games use its forms (puedo = yo · poder), so nothing else sneaks in
@@ -4515,6 +4762,8 @@ function practise(tag) {
   if (t === "gr" && GR_SET_OF[tag] && state.settings.grset !== "mix") state.settings.grset = GR_SET_OF[tag];
   if (t === "nu" && NU_SET_OF[tag] && state.settings.nuset !== "mix") state.settings.nuset = NU_SET_OF[tag];
   if (t === "rf" && RF_SET_OF[tag] && state.settings.rfset !== "mix") state.settings.rfset = RF_SET_OF[tag];
+  if (t === "fu" && FU_SET_OF[tag] && state.settings.fuset !== "mix") state.settings.fuset = FU_SET_OF[tag];
+  if (t === "gg" && GG_SET_OF[tag] && state.settings.ggset !== "mix") state.settings.ggset = GG_SET_OF[tag];
   if (t === "gustar") { const vs = verbSel(); if (vs.length && !vs.includes("gustar")) state.settings.verb2 = [...vs, "gustar"]; }
   const tt = t === "gustar" ? "verbs" : t;
   topic = tt; source = { kind: "built" }; newRound(); focusQueue.tag = tag; focusQueue.left = ROUND; selectTab(tt, false); applySettings(); next();
@@ -4549,7 +4798,7 @@ function applySettings() {
 $("#modes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.mode = b.dataset.mode; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#levels").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.level = b.dataset.l; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
 $("#tenses").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.tenses = b.dataset.t; scheduleSave(); applySettings(); source = { kind: "built" }; newRound(); next(); });
-const TABS = ["built", "mixq", "ab", "qw", "verbs", "rf", "se", "nouns", "time", "nu", "sh", "gg", "gr", "co", "custom"];
+const TABS = ["built", "mixq", "ab", "qw", "verbs", "rf", "fu", "se", "nouns", "time", "nu", "sh", "gg", "gr", "co", "custom"];
 function selectTab(which, reset = true) {
   if (!TABS.includes(which) || which === "built") which = "mixq";
   for (const t of TABS) { $("#tab-" + t).setAttribute("aria-selected", t === which); $("#panel-" + t).hidden = t !== which; }
@@ -4723,7 +4972,7 @@ function addConj(inf, d) {
   if (CONJ[inf]) return;
   const V = { inf, m: d.m, f: d.f || regForms(inf), refl: !!d.refl || /se$/.test(inf), ch: d.ch || null, note: d.note || null, en: d.en || null, modal: !!d.modal };
   CONJ[inf] = V;
-  const keys = [inf, ...V.f]; if (V.refl) keys.push(inf.replace(/se$/, ""));
+  const keys = [inf, ...V.f, ...FU_END.map((e, j) => fuForm(inf, j))]; if (V.refl) keys.push(inf.replace(/se$/, ""));
   for (const k of keys) if (!CONJ_OF[k]) CONJ_OF[k] = inf;
 }
 addConj("ser", { m: "to be (who / what someone is, where from, time)", f: SER, en: ["am", "are", "is", "are", "are"], note: "Irregular: learn these by heart." });
@@ -4744,13 +4993,14 @@ for (const [inf, m, f, ch, note] of [
   ["conocer", "to know (a person or place)", ["conozco", "conoces", "conoce", "conocemos", "conocen"], null, "Irregular yo form: conozco."],
   ["empezar", "to start", ["empiezo", "empiezas", "empieza", "empezamos", "empiezan"], "e→ie"],
   ["volver", "to come back", ["vuelvo", "vuelves", "vuelve", "volvemos", "vuelven"], "o→ue"],
+  ["poner", "to put", ["pongo", "pones", "pone", "ponemos", "ponen"], null, "Irregular yo form: pongo."],
   ["almorzar", "to have lunch", ["almuerzo", "almuerzas", "almuerza", "almorzamos", "almuerzan"], "o→ue"],
 ]) addConj(inf, { m, f, ch, note });
 for (const [inf, m] of [["hablar", "to speak"], ["estudiar", "to study"], ["trabajar", "to work"], ["vivir", "to live"], ["comer", "to eat"], ["beber", "to drink"],
   ["llegar", "to arrive"], ["caminar", "to walk"], ["cocinar", "to cook"], ["viajar", "to travel"], ["bailar", "to dance"], ["cantar", "to sing"], ["escuchar", "to listen (to)"],
   ["nadar", "to swim"], ["correr", "to run"], ["leer", "to read"], ["escribir", "to write"], ["aprender", "to learn"], ["tomar", "to take / to drink"], ["montar", "to ride"],
   ["mirar", "to look at / to watch"], ["madrugar", "to get up early"], ["desayunar", "to have breakfast"], ["cenar", "to have dinner"], ["necesitar", "to need"], ["usar", "to use"],
-  ["comprar", "to buy"], ["pintar", "to paint"], ["dibujar", "to draw"], ["limpiar", "to clean"], ["abrir", "to open"], ["compartir", "to share"], ["vender", "to sell"], ["ayudar", "to help"]]) addConj(inf, { m });
+  ["comprar", "to buy"], ["pintar", "to paint"], ["dibujar", "to draw"], ["limpiar", "to clean"], ["abrir", "to open"], ["compartir", "to share"], ["vender", "to sell"], ["ayudar", "to help"], ["visitar", "to visit"]]) addConj(inf, { m });
 // gustar-type verbs: the thing liked is the subject, the person goes in me / te / le / nos / les
 for (const [inf, V] of Object.entries(VERBS)) {
   CONJ[inf] = { inf, m: inf === "gustar" ? "to like (to be pleasing)" : V.gloss, like: V.forms.pres, body: V.type === "body" };
@@ -4774,7 +5024,7 @@ function conjPop(inf, clicked) {
   const wrap = el("div", { id: "conjpop", onclick: e => { if (e.target === wrap) close(); } }, box);
   const close = () => { wrap.remove(); document.body.style.overflow = ""; };
   const hear = (t, lbl) => el("button", { type: "button", class: "chear", title: "Hear it", "aria-label": "Hear " + (lbl || t), onclick: () => say(t) }, "🔊");
-  box.append(el("div", { class: "ptop" }, el("span", { class: "speech-note" }, "Present tense, all the forms"), el("button", { class: "link", type: "button", onclick: close }, "Close ✕")),
+  box.append(el("div", { class: "ptop" }, el("span", { class: "speech-note" }, V.like ? "Present tense, all the forms" : "All the forms: now and future (will)"), el("button", { class: "link", type: "button", onclick: close }, "Close ✕")),
     el("div", { class: "chead" }, el("span", { class: "cinf" }, inf), hear(inf), el("span", { class: "cm" }, V.m)));
   let all;
   if (V.like) {
@@ -4798,6 +5048,11 @@ function conjPop(inf, clicked) {
       el("td", {}, el("b", { class: ck === f ? "hit" : "" }, rp(j) + f)),
       el("td", { class: "ch" }, hear(rp(j) + f)))))));
     all = V.f.map((f, j) => `${PERS[j].split(" / ")[0]}, ${rp(j)}${f}`).join(". ");
+    // the future (will …): same endings for every verb
+    const fu = FU_END.map((e, j) => rp(j) + fuForm(inf, j));
+    box.append(el("div", { class: "chead", style: "margin-top:10px" }, el("span", { class: "cm" }, `Future (will ${enBase(V)})${FU_IRR[inf.replace(/se$/, "")] ? " · irregular front: " + fuStem(inf) + "-" : ""}`), hear(fu.join(", "), "the future forms")),
+      el("table", { class: "ctab" }, el("tbody", {}, fu.map((f, j) => el("tr", { class: ck === fuForm(inf, j) ? "on" : "" },
+        el("td", { class: "cp" }, el("div", {}, PERS_FULL[j])), el("td", {}, el("b", { class: ck === fuForm(inf, j) ? "hit" : "" }, f)), el("td", { class: "ch" }, hear(f)))))));
   }
   box.append(el("div", { class: "actions", style: "justify-content:center" }, speakBtns(all), el("button", { class: "btn ghost", type: "button", onclick: close }, "Done")),
     el("p", { class: "speech-note", style: "text-align:center;margin:6px 0 0" }, "ustedes = you all (Latin America)."));
@@ -4857,7 +5112,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-04-gv3";
+const BUILD = "2026-12-05-fu1";
 (async () => { try {
   if (!/^https?:/.test(location.protocol)) return;
   const r = await fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }); if (!r.ok) return;
