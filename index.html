@@ -271,7 +271,7 @@ body::before{content:"";display:block;height:14px;margin:0 calc(-1 * max(16px,en
 .tab[aria-selected="true"]{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--t) 40%,transparent)}
 #tab-qw{--t:var(--c2);--ts:var(--c2s)} #tab-verbs{--t:var(--c5);--ts:var(--c5s)} #tab-se{--t:var(--c6);--ts:var(--c6s)}
 #tab-built{--t:var(--c1);--ts:var(--c1s)} #tab-nouns{--t:var(--c4);--ts:var(--c4s)} #tab-time{--t:var(--c7);--ts:var(--c7s)}
-#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-rf{--t:var(--c2);--ts:var(--c2s)} #tab-nu{--t:var(--c6);--ts:var(--c6s)} #tab-body{--t:var(--c7);--ts:var(--c7s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
+#tab-sh{--t:var(--c2);--ts:var(--c2s)} #tab-gg{--t:var(--c6);--ts:var(--c6s)} #tab-gr{--t:var(--c4);--ts:var(--c4s)} #tab-co{--t:var(--c5);--ts:var(--c5s)} #tab-ab{--t:var(--c1);--ts:var(--c1s)} #tab-rf{--t:var(--c2);--ts:var(--c2s)} #tab-nu{--t:var(--c6);--ts:var(--c6s)} #tab-body{--t:var(--c7);--ts:var(--c7s)} #tab-nv{--t:var(--c3);--ts:var(--c3s)} #tab-custom{--t:var(--c5);--ts:var(--c5s)}
 #tab-time[aria-selected="true"],#tab-nouns[aria-selected="true"],#tab-gr[aria-selected="true"],#tab-body[aria-selected="true"]{color:#fff}
 
 /* Countries: world map, shapes, pop-quiz timer */
@@ -452,6 +452,7 @@ html::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
     <button class="tab" role="tab" id="tab-ab" aria-selected="false">Alphabet</button>
     <button class="tab" role="tab" id="tab-qw" aria-selected="false">Question words</button>
     <button class="tab" role="tab" id="tab-verbs" aria-selected="false">Verbs</button>
+    <button class="tab" role="tab" id="tab-nv" aria-selected="false">🆕 New verbs</button>
     <button class="tab" role="tab" id="tab-rf" aria-selected="false">Reflexive verbs</button>
     <button class="tab" role="tab" id="tab-fu" aria-selected="false">Future (will)</button>
     <button class="tab" role="tab" id="tab-se" aria-selected="false">ser vs estar</button>
@@ -1595,6 +1596,11 @@ function vPerson(onlyI) {
 const OTHER_P = { 0: [2, 1], 1: [2, 0], 2: [4, 0], 3: [4, 0], 4: [2, 3] };
 const vChunk = (V, j) => (V.refl ? RP[j] + " " : "") + V.f[j];
 const vTable = (inf, V) => `${inf}${V.ch ? " (" + V.ch + ")" : ""}: yo ${vChunk(V, 0)}, tú ${vChunk(V, 1)}, él/ella/usted ${vChunk(V, 2)}, nosotros ${vChunk(V, 3)}, ellos/ustedes ${vChunk(V, 4)}.`;
+// Fred's verb list (Dec 2026): the "New verbs" tab practises just these in the Verbs panel
+const NEW_VERBS = ["alquilar", "amar", "ayudar", "bailar", "bajar", "bañarse", "cambiar", "caminar", "cantar", "cenar", "cepillarse", "cocinar", "comprar", "dejar", "desayunar", "descansar", "desear",
+  "enfermarse", "enojarse", "enseñar", "entrar", "escuchar", "esperar", "estudiar", "hablar", "invitar", "levantarse", "llamarse", "llevar", "nadar", "necesitar", "pasar", "peinarse", "preguntar",
+  "preparar", "regatear", "regresar", "saludar", "terminar", "tomar", "usar", "viajar", "visitar"].filter(v => V2[v]);
+const isNewVerbs = list => !!list && list.length === NEW_VERBS.length && NEW_VERBS.every(v => list.includes(v));
 const VERB_ALL = [...Object.keys(V2 || {}), "gustar"];
 // gustar in "conjugations only": a mí → me gusta / me gustan
 const GUSTAR_P = [["a mí", "me", "I"], ["a ti", "te", "you"], ["a él / a ella / a usted", "le", "he / she / you (usted)"], ["a nosotros", "nos", "we"], ["a ellos / a ellas / a ustedes", "les", "they / you all"]];
@@ -3859,8 +3865,9 @@ const VMODES = [["sent", "In sentences"], ["conj", "Conjugations only"], ["mix",
 function renderVerbPanel() {
   const st = state.settings, chosen = verbSel(), vc = $("#v2chips"); vc.replaceChildren();
   segButtons("#v2mode", VMODES, st.vmode || "sent", "vmode");
-  const setV = list => { st.verb2 = list; scheduleSave(); renderVerbPanel(); if (topic === "verbs") { source = { kind: "built" }; newRound(); focusQueue.left = 0; next(); } };
+  const setV = list => { st.verb2 = list; scheduleSave(); renderVerbPanel(); markNVTab(); if (topic === "verbs") { source = { kind: "built" }; newRound(); focusQueue.left = 0; next(); } };
   vc.append(el("button", { class: "chip", "aria-pressed": String(!chosen.length), onclick: () => setV([]) }, "All verbs"));
+  vc.append(el("button", { class: "chip", "aria-pressed": String(isNewVerbs(chosen)), title: "Just the verbs from the New verbs tab", onclick: () => setV(NEW_VERBS.slice()) }, (isNewVerbs(chosen) ? "✓ " : "") + "🆕 New verbs"));
   for (const v of VERB_ALL) vc.append(el("button", { class: "chip", "aria-pressed": String(chosen.includes(v)), title: "Tap to add or remove",
     onclick: () => setV(chosen.includes(v) ? chosen.filter(x => x !== v) : [...chosen, v]) }, (chosen.includes(v) ? "✓ " : "") + v));
   const pc = $("#v2people"); if (pc) { pc.replaceChildren(); const ps = vPeopleSel();
@@ -4958,11 +4965,13 @@ function selectTab(which, reset = true) {
     if (state.settings.tab !== which) { state.settings.tab = which; scheduleSave(); }
     $("#quiz").hidden = false;
   } else $("#quiz").hidden = source.kind !== "set";
-  markBodyTab();
+  markBodyTab(); markNVTab();
 }
 for (const t of TABS) $("#tab-" + t).addEventListener("click", () => selectTab(t));
 // Body & face: a shortcut to Nouns > The body (The face is one tap away there)
 $("#tab-body").addEventListener("click", () => { if (!["body", "face"].includes(state.settings.nouns)) state.settings.nouns = "body"; scheduleSave(); applySettings(); topic = ""; selectTab("nouns"); });
+$("#tab-nv").addEventListener("click", () => { state.settings.verb2 = NEW_VERBS.slice(); scheduleSave(); applySettings(); topic = ""; selectTab("verbs"); });
+function markNVTab() { const on = topic === "verbs" && isNewVerbs(verbSel()); $("#tab-nv").setAttribute("aria-selected", String(on)); if (topic === "verbs") $("#tab-verbs").setAttribute("aria-selected", String(!on)); }
 function markBodyTab() { const on = topic === "nouns" && ["body", "face"].includes(state.settings.nouns); $("#tab-body").setAttribute("aria-selected", String(on)); if (on) $("#tab-nouns").setAttribute("aria-selected", "false"); }
 const restart = () => { source = { kind: "built" }; newRound(); focusQueue.left = 0; next(); };
 $("#gq").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; state.settings.gq = b.dataset.g; scheduleSave(); applySettings(); restart(); });
@@ -5260,7 +5269,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-15-ayudar1";
+const BUILD = "2026-12-15-newverbs1";
 // also check whenever the app comes back to the front (home-screen apps on phones stay open for days)
 let lastCheck = 0;
 async function checkNewer() { try {
