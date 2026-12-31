@@ -5346,7 +5346,7 @@ showWhoGate();
 initCloud();
 getSample().then(s => { if (!s) { $("#c-img-wrap").hidden = true; } });
 /* phones can keep an old copy of the page for a while: check for a newer one and reload once */
-const BUILD = "2026-12-18-homeworkverbs1";
+const BUILD = "2026-12-31-offline1";
 // also check whenever the app comes back to the front (home-screen apps on phones stay open for days)
 let lastCheck = 0;
 async function checkNewer() { try {
@@ -5361,6 +5361,8 @@ checkNewer();
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNewer(); });
 window.addEventListener("pageshow", e => { if (e.persisted) { lastCheck = 0; checkNewer(); } });
 window.addEventListener("focus", () => checkNewer());
+/* keep a copy on the device so it works with no internet (sw.js); the newest version still loads when online */
+if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch {} }
 })();
 </script>
 <script src="countries-map.js?v=2" async></script>

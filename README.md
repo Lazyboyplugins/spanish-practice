@@ -19,6 +19,7 @@ Free, beginner-friendly Spanish quizzes for Latin American Spanish. Everything r
 - Difficulty goes up as you improve (tap → type → build), or pick Easy, Medium or Hard for each section. Hard time hides the digital clock and has you type the time. Time > **Clock only (hard)** shows just a clock face at any minute (like 3:47), with no hints, and you type the time (y, menos and para forms all count).
 - Tap any Spanish word to see its meaning and hear it (uses your browser's own voice).
 - "Who's practising?" keeps separate progress for each person on the same device.
+- **Works offline**: once opened with internet, the app is saved on the device (`sw.js`), so you can practise with no connection. When you are online it always loads the newest version.
 - Progress saves in the browser. Use **Save to a file / Load from a file** to back it up or move it to another device.
 
 ## Run it
